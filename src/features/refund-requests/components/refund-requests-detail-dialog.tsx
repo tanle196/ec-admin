@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import {
   Dialog,
@@ -53,12 +54,12 @@ export function RefundRequestsDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='sm:max-w-lg'>
         <DialogHeader>
-          <DialogTitle>Refund Request Detail</DialogTitle>
+          <DialogTitle>{t('refundRequests.refundRequestDetail')}</DialogTitle>
         </DialogHeader>
 
         {isLoading && (
           <div className='flex h-24 items-center justify-center text-muted-foreground'>
-            Loading refund request details...
+            {t('refundRequests.loadingRefundRequestDetails')}
           </div>
         )}
 
@@ -66,25 +67,33 @@ export function RefundRequestsDetailDialog({
           <div className='space-y-4 text-sm'>
             <div className='grid grid-cols-2 gap-3'>
               <div>
-                <p className='text-muted-foreground'>Request ID</p>
+                <p className='text-muted-foreground'>
+                  {t('refundRequests.requestId')}
+                </p>
                 <p className='mt-1 font-mono text-xs break-all'>
                   {refundRequest.id}
                 </p>
               </div>
               <div>
-                <p className='text-muted-foreground'>Order ID</p>
+                <p className='text-muted-foreground'>
+                  {t('refundRequests.orderId')}
+                </p>
                 <p className='mt-1 font-mono text-xs break-all'>
                   {refundRequest.order_id}
                 </p>
               </div>
               <div>
-                <p className='text-muted-foreground'>Payment ID</p>
+                <p className='text-muted-foreground'>
+                  {t('refundRequests.paymentId')}
+                </p>
                 <p className='mt-1 font-mono text-xs break-all'>
                   {refundRequest.payment_id}
                 </p>
               </div>
               <div>
-                <p className='text-muted-foreground'>Status</p>
+                <p className='text-muted-foreground'>
+                  {t('refundRequests.status')}
+                </p>
                 <Badge
                   variant={statusVariant[refundRequest.status]}
                   className='mt-1 capitalize'
@@ -93,38 +102,52 @@ export function RefundRequestsDetailDialog({
                 </Badge>
               </div>
               <div>
-                <p className='text-muted-foreground'>Amount</p>
+                <p className='text-muted-foreground'>
+                  {t('refundRequests.amount')}
+                </p>
                 <p className='mt-1 font-semibold'>
                   {formatVND(refundRequest.amount)}
                 </p>
               </div>
               <div>
-                <p className='text-muted-foreground'>Requested At</p>
+                <p className='text-muted-foreground'>
+                  {t('refundRequests.requestedAt')}
+                </p>
                 <p className='mt-1'>
                   {format(refundRequest.createdAt, 'dd/MM/yyyy HH:mm')}
                 </p>
               </div>
               <div className='col-span-2'>
-                <p className='text-muted-foreground'>Reason</p>
+                <p className='text-muted-foreground'>
+                  {t('refundRequests.reason')}
+                </p>
                 <p className='mt-1'>{refundRequest.reason}</p>
               </div>
               {refundRequest.adminNote != null && (
                 <div className='col-span-2'>
-                  <p className='text-muted-foreground'>Admin Note</p>
+                  <p className='text-muted-foreground'>
+                    {t('refundRequests.adminNote')}
+                  </p>
                   <p className='mt-1'>{String(refundRequest.adminNote)}</p>
                 </div>
               )}
             </div>
 
             <div>
-              <h4 className='mb-2 text-sm font-semibold'>Items</h4>
+              <h4 className='mb-2 text-sm font-semibold'>
+                {t('refundRequests.items')}
+              </h4>
               <div className='rounded-md border'>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Order Item ID</TableHead>
-                      <TableHead className='w-20 text-right'>Qty</TableHead>
-                      <TableHead className='w-32 text-right'>Amount</TableHead>
+                      <TableHead>{t('refundRequests.orderItemId')}</TableHead>
+                      <TableHead className='w-20 text-right'>
+                        {t('refundRequests.qty')}
+                      </TableHead>
+                      <TableHead className='w-32 text-right'>
+                        {t('refundRequests.amount')}
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

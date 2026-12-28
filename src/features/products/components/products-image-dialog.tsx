@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { ImageIcon, Pencil, Trash2, UploadCloud } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -33,7 +34,10 @@ import {
 } from '../hooks'
 
 const urlSchema = z.object({
-  url: z.string().url('Must be a valid URL.').min(1, 'Image URL is required.'),
+  url: z
+    .string()
+    .url(t('products.mustBeAValidUrl'))
+    .min(1, t('products.imageUrlIsRequired')),
   alt: z.string().optional(),
 })
 
@@ -114,19 +118,19 @@ export function ProductsImageDialog({
       },
       {
         onSuccess: () => {
-          toast.success('Image added successfully.')
+          toast.success(t('products.imageAddedSuccessfully'))
           replacePreviousImage()
           urlForm.reset({ url: '', alt: '' })
           setShowForm(false)
         },
-        onError: () => toast.error('Failed to add image.'),
+        onError: () => toast.error(t('products.failedToAddImage')),
       }
     )
   }
 
   const onSubmitUpload = (values: UploadForm) => {
     if (!imageFile) {
-      toast.error('Please select a file.')
+      toast.error(t('products.pleaseSelectAFile'))
       return
     }
     uploadImage(
@@ -138,13 +142,13 @@ export function ProductsImageDialog({
       },
       {
         onSuccess: () => {
-          toast.success('Image uploaded successfully.')
+          toast.success(t('products.imageUploadedSuccessfully'))
           replacePreviousImage()
           uploadForm.reset({ alt: '' })
           handleClearFile()
           setShowForm(false)
         },
-        onError: () => toast.error('Failed to upload image.'),
+        onError: () => toast.error(t('products.failedToUploadImage')),
       }
     )
   }
@@ -154,8 +158,8 @@ export function ProductsImageDialog({
     removeImage(
       { id: currentRow.id, imageId: currentImage.id },
       {
-        onSuccess: () => toast.success('Image removed.'),
-        onError: () => toast.error('Failed to remove image.'),
+        onSuccess: () => toast.success(t('products.imageRemoved')),
+        onError: () => toast.error(t('products.failedToRemoveImage')),
       }
     )
   }
@@ -172,15 +176,17 @@ export function ProductsImageDialog({
     >
       <DialogContent className='sm:max-w-lg'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Manage Image</DialogTitle>
+          <DialogTitle>{t('products.manageImage')}</DialogTitle>
           <DialogDescription>
-            {currentRow.name} — the base product has a single image.
+            {t('products.theBaseProductHasASingle', { name: currentRow.name })}
           </DialogDescription>
         </DialogHeader>
 
         <div className='max-h-[60vh] w-[calc(100%+0.75rem)] space-y-4 overflow-y-auto py-1 pe-3'>
           {isLoading && (
-            <p className='text-sm text-muted-foreground'>Loading image...</p>
+            <p className='text-sm text-muted-foreground'>
+              {t('products.loadingImage')}
+            </p>
           )}
 
           {!isLoading && currentImage && !showForm && (
@@ -222,17 +228,19 @@ export function ProductsImageDialog({
           {!isLoading && (!currentImage || showForm) && (
             <div>
               <p className='mb-3 text-sm font-medium'>
-                {currentImage ? 'Replace Image' : 'Add Image'}
+                {currentImage
+                  ? t('products.replaceImage')
+                  : t('products.addImage')}
               </p>
               <Tabs defaultValue='upload'>
                 <TabsList className='mb-3'>
                   <TabsTrigger value='upload'>
                     <UploadCloud size={14} className='mr-1.5' />
-                    Upload File
+                    {t('products.uploadFile')}
                   </TabsTrigger>
                   <TabsTrigger value='url'>
                     <ImageIcon size={14} className='mr-1.5' />
-                    Enter URL
+                    {t('products.enterUrl')}
                   </TabsTrigger>
                 </TabsList>
 
@@ -247,14 +255,14 @@ export function ProductsImageDialog({
                     >
                       <div className='grid grid-cols-6 items-start gap-x-4 gap-y-1'>
                         <span className='col-span-2 pt-2 text-end text-sm font-medium'>
-                          File
+                          {t('products.file')}
                         </span>
                         <div className='col-span-4 space-y-2'>
                           {imagePreview ? (
                             <div className='relative w-fit'>
                               <img
                                 src={imagePreview}
-                                alt='Preview'
+                                alt={t('products.preview')}
                                 className='h-20 w-20 rounded-md border bg-muted object-cover'
                               />
                               <Button
@@ -286,7 +294,9 @@ export function ProductsImageDialog({
                             onClick={() => fileInputRef.current?.click()}
                           >
                             <UploadCloud size={14} className='mr-1.5' />
-                            {imageFile ? 'Change file' : 'Choose file'}
+                            {imageFile
+                              ? t('products.changeFile')
+                              : t('products.chooseFile')}
                           </Button>
                           {imageFile && (
                             <p className='max-w-40 truncate text-xs text-muted-foreground'>
@@ -302,11 +312,11 @@ export function ProductsImageDialog({
                         render={({ field }) => (
                           <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                             <FormLabel className='col-span-2 text-end'>
-                              Alt text
+                              {t('products.altText')}
                             </FormLabel>
                             <FormControl>
                               <Input
-                                placeholder='Image description'
+                                placeholder={t('products.imageDescription')}
                                 className='col-span-4'
                                 autoComplete='off'
                                 {...field}
@@ -329,7 +339,7 @@ export function ProductsImageDialog({
                               setShowForm(false)
                             }}
                           >
-                            Cancel
+                            {t('products.cancel')}
                           </Button>
                         )}
                         <Button
@@ -338,7 +348,9 @@ export function ProductsImageDialog({
                           disabled={isUploading || !imageFile}
                         >
                           <UploadCloud size={16} className='mr-1' />
-                          {isUploading ? 'Uploading...' : 'Upload Image'}
+                          {isUploading
+                            ? t('products.uploading')
+                            : t('products.uploadImage')}
                         </Button>
                       </div>
                     </form>
@@ -378,11 +390,11 @@ export function ProductsImageDialog({
                         render={({ field }) => (
                           <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                             <FormLabel className='col-span-2 text-end'>
-                              Alt text
+                              {t('products.altText')}
                             </FormLabel>
                             <FormControl>
                               <Input
-                                placeholder='Image description'
+                                placeholder={t('products.imageDescription')}
                                 className='col-span-4'
                                 autoComplete='off'
                                 {...field}
@@ -401,12 +413,14 @@ export function ProductsImageDialog({
                             disabled={isBusy}
                             onClick={() => setShowForm(false)}
                           >
-                            Cancel
+                            {t('products.cancel')}
                           </Button>
                         )}
                         <Button type='submit' size='sm' disabled={isAdding}>
                           <ImageIcon size={16} className='mr-1' />
-                          {isAdding ? 'Adding...' : 'Add Image'}
+                          {isAdding
+                            ? t('products.adding')
+                            : t('products.addImage')}
                         </Button>
                       </div>
                     </form>

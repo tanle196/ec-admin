@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -28,10 +29,11 @@ export function RefundRequestsRejectDialog({
       { id: currentRow.id, note: note.trim() },
       {
         onSuccess: () => {
-          toast.success('Refund request rejected.')
+          toast.success(t('refundRequests.refundRequestRejected'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to reject refund request.'),
+        onError: () =>
+          toast.error(t('refundRequests.failedToRejectRefundRequest')),
       }
     )
   }
@@ -46,22 +48,26 @@ export function RefundRequestsRejectDialog({
       handleConfirm={handleReject}
       disabled={!note.trim()}
       isLoading={isPending}
-      title={<span className='text-destructive'>Reject Refund Request</span>}
+      title={
+        <span className='text-destructive'>
+          {t('refundRequests.rejectRefundRequest')}
+        </span>
+      }
       desc={
         <div className='space-y-4'>
-          <p>Are you sure you want to reject this refund request?</p>
+          <p>{t('refundRequests.areYouSureYouWantTo')}</p>
           <Label className='block space-y-2'>
-            <span>Reason for rejection</span>
+            <span>{t('refundRequests.reasonForRejection')}</span>
             <Textarea
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder='Enter a reason'
+              placeholder={t('refundRequests.enterAReason')}
               autoFocus
             />
           </Label>
         </div>
       }
-      confirmText='Reject'
+      confirmText={t('refundRequests.reject')}
       destructive
     />
   )

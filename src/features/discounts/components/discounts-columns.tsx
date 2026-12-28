@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { LongText } from '@/components/long-text'
@@ -25,7 +26,7 @@ export const discountsColumns: ColumnDef<Discount>[] = [
   {
     accessorKey: 'code',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Code' />
+      <DataTableColumnHeader column={column} title={t('discounts.code')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-40 font-mono font-semibold uppercase'>
@@ -37,13 +38,13 @@ export const discountsColumns: ColumnDef<Discount>[] = [
   {
     accessorKey: 'type',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Type' />
+      <DataTableColumnHeader column={column} title={t('discounts.type')} />
     ),
     cell: ({ row }) => {
       const type = row.getValue('type') as string
       return (
         <Badge variant='outline'>
-          {type === 'percent' ? 'Percent' : 'Fixed'}
+          {type === 'percent' ? t('discounts.percent2') : t('discounts.fixed')}
         </Badge>
       )
     },
@@ -52,7 +53,7 @@ export const discountsColumns: ColumnDef<Discount>[] = [
   {
     accessorKey: 'value',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Value' />
+      <DataTableColumnHeader column={column} title={t('discounts.value')} />
     ),
     cell: ({ row }) => (
       <span className='font-medium'>{formatValue(row.original)}</span>
@@ -62,7 +63,7 @@ export const discountsColumns: ColumnDef<Discount>[] = [
   {
     accessorKey: 'minOrderValue',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Min Order' />
+      <DataTableColumnHeader column={column} title={t('discounts.minOrder')} />
     ),
     cell: ({ row }) => {
       const val = toNumber(row.getValue('minOrderValue'))
@@ -77,7 +78,7 @@ export const discountsColumns: ColumnDef<Discount>[] = [
   {
     accessorKey: 'usageLimit',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Limit' />
+      <DataTableColumnHeader column={column} title={t('discounts.limit')} />
     ),
     cell: ({ row }) => {
       const limit = toNumber(row.getValue('usageLimit'))
@@ -93,13 +94,13 @@ export const discountsColumns: ColumnDef<Discount>[] = [
   {
     accessorKey: 'isActive',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Status' />
+      <DataTableColumnHeader column={column} title={t('discounts.status')} />
     ),
     cell: ({ row }) => {
       const isActive = row.getValue('isActive') as boolean
       return (
         <Badge variant={isActive ? 'default' : 'secondary'}>
-          {isActive ? 'Active' : 'Inactive'}
+          {isActive ? t('discounts.active') : t('discounts.inactive')}
         </Badge>
       )
     },
@@ -108,7 +109,7 @@ export const discountsColumns: ColumnDef<Discount>[] = [
   {
     accessorKey: 'expiresAt',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Expires At' />
+      <DataTableColumnHeader column={column} title={t('discounts.expiresAt')} />
     ),
     cell: ({ row }) => {
       const date = toDate(row.getValue('expiresAt'))
@@ -123,7 +124,7 @@ export const discountsColumns: ColumnDef<Discount>[] = [
   {
     accessorKey: 'createdAt',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Created At' />
+      <DataTableColumnHeader column={column} title={t('discounts.createdAt')} />
     ),
     cell: ({ row }) => {
       const date = row.getValue('createdAt') as Date

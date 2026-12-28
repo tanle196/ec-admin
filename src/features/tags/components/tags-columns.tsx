@@ -1,4 +1,5 @@
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { LongText } from '@/components/long-text'
 import { type Tag } from '../data/schema'
@@ -8,7 +9,7 @@ export const tagsColumns: ColumnDef<Tag>[] = [
   {
     accessorKey: 'name',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Name' />
+      <DataTableColumnHeader column={column} title={t('tags.name')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-48 font-medium'>
@@ -20,7 +21,7 @@ export const tagsColumns: ColumnDef<Tag>[] = [
   {
     accessorKey: 'slug',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Slug' />
+      <DataTableColumnHeader column={column} title={t('tags.slug')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-48 font-mono text-xs text-muted-foreground'>

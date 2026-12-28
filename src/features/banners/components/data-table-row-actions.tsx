@@ -1,5 +1,6 @@
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import { type Row, type Table } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { ArrowDown, ArrowUp, Pencil, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -39,7 +40,7 @@ export function DataTableRowActions({ row, table }: DataTableRowActionsProps) {
       .filter((item) => item.sortOrder !== item.prev)
       .map(({ id, sortOrder }) => ({ id, sortOrder }))
     reorder(items, {
-      onError: () => toast.error('Failed to reorder banners.'),
+      onError: () => toast.error(t('banners.failedToReorderBanners')),
     })
   }
 
@@ -51,7 +52,7 @@ export function DataTableRowActions({ row, table }: DataTableRowActionsProps) {
           className='flex h-8 w-8 p-0 data-[state=open]:bg-muted'
         >
           <DotsHorizontalIcon className='h-4 w-4' />
-          <span className='sr-only'>Open menu</span>
+          <span className='sr-only'>{t('banners.openMenu')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-40'>
@@ -61,7 +62,7 @@ export function DataTableRowActions({ row, table }: DataTableRowActionsProps) {
             setOpen('edit')
           }}
         >
-          Edit
+          {t('banners.edit')}
           <DropdownMenuShortcut>
             <Pencil size={16} />
           </DropdownMenuShortcut>
@@ -70,7 +71,7 @@ export function DataTableRowActions({ row, table }: DataTableRowActionsProps) {
           disabled={isPending || index <= 0}
           onClick={() => move(-1)}
         >
-          Move up
+          {t('banners.moveUp')}
           <DropdownMenuShortcut>
             <ArrowUp size={16} />
           </DropdownMenuShortcut>
@@ -79,7 +80,7 @@ export function DataTableRowActions({ row, table }: DataTableRowActionsProps) {
           disabled={isPending || index < 0 || index >= rows.length - 1}
           onClick={() => move(1)}
         >
-          Move down
+          {t('banners.moveDown')}
           <DropdownMenuShortcut>
             <ArrowDown size={16} />
           </DropdownMenuShortcut>
@@ -92,7 +93,7 @@ export function DataTableRowActions({ row, table }: DataTableRowActionsProps) {
           }}
           className='text-red-500!'
         >
-          Delete
+          {t('banners.delete')}
           <DropdownMenuShortcut>
             <Trash2 size={16} />
           </DropdownMenuShortcut>

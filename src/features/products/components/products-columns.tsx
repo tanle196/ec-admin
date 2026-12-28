@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { LongText } from '@/components/long-text'
@@ -19,7 +20,7 @@ export const productsColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'name',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Name' />
+      <DataTableColumnHeader column={column} title={t('products.name')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-48 font-medium'>
@@ -42,7 +43,7 @@ export const productsColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'basePrice',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Price' />
+      <DataTableColumnHeader column={column} title={t('products.price')} />
     ),
     cell: ({ row }) => {
       const price = row.getValue('basePrice') as number
@@ -60,7 +61,7 @@ export const productsColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'status',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Status' />
+      <DataTableColumnHeader column={column} title={t('products.status')} />
     ),
     cell: ({ row }) => {
       const status = row.getValue('status') as Product['status']
@@ -75,13 +76,13 @@ export const productsColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'isFeatured',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Featured' />
+      <DataTableColumnHeader column={column} title={t('products.featured')} />
     ),
     cell: ({ row }) => {
       const isFeatured = row.getValue('isFeatured') as boolean
       return (
         <Badge variant={isFeatured ? 'default' : 'secondary'}>
-          {isFeatured ? 'Yes' : 'No'}
+          {isFeatured ? t('products.yes') : t('products.no')}
         </Badge>
       )
     },
@@ -90,7 +91,7 @@ export const productsColumns: ColumnDef<Product>[] = [
   {
     accessorKey: 'createdAt',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Created At' />
+      <DataTableColumnHeader column={column} title={t('products.createdAt')} />
     ),
     cell: ({ row }) => {
       const date = row.getValue('createdAt') as Date

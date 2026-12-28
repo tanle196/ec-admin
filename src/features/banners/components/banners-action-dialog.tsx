@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { format } from 'date-fns'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { type UpdateBannerDto } from '@/api/main'
 import { Button } from '@/components/ui/button'
@@ -44,12 +45,15 @@ import { BannerImageField } from './banner-image-field'
 
 const formSchema = z
   .object({
-    title: z.string().trim().min(1, 'Title is required.'),
+    title: z.string().trim().min(1, t('banners.titleIsRequired')),
     subtitle: z.string().optional(),
     position: z.enum(['hero', 'promo_strip', 'mid_page', 'popup']),
     linkType: z.enum(['url', 'product', 'category', 'discount']),
     linkValue: z.string().optional(),
-    sortOrder: z.coerce.number<number>().int().min(0, 'Must be 0 or more.'),
+    sortOrder: z.coerce
+      .number<number>()
+      .int()
+      .min(0, t('banners.mustBe0OrMore')),
     isActive: z.boolean(),
     startsAt: z.string().optional(),
     endsAt: z.string().optional(),
@@ -57,16 +61,16 @@ const formSchema = z
   .refine(
     (v) =>
       !v.startsAt || !v.endsAt || new Date(v.endsAt) > new Date(v.startsAt),
-    { path: ['endsAt'], message: 'End must be after start.' }
+    { path: ['endsAt'], message: t('banners.endMustBeAfterStart') }
   )
 
 type BannerForm = z.infer<typeof formSchema>
 
 const linkValuePlaceholder: Record<BannerLinkType, string> = {
-  url: '/products?tag=sale or https://…',
-  product: 'Product ID or slug',
-  category: 'Category ID or slug',
-  discount: 'Discount code',
+  url: t('banners.productsTagSaleOrHttps'),
+  product: t('banners.productIdOrSlug'),
+  category: t('banners.categoryIdOrSlug'),
+  discount: t('banners.discountCode'),
 }
 
 const toDatetimeLocal = (v: unknown): string => {
@@ -134,7 +138,7 @@ export function BannersActionDialog({
 
   const onSubmit = async (values: BannerForm) => {
     if (!isEdit && !imageFile) {
-      setImageError('Desktop image is required.')
+      setImageError(t('banners.desktopImageIsRequired'))
       return
     }
 
@@ -164,7 +168,7 @@ export function BannersActionDialog({
             file: imageMobileFile,
             isMobile: true,
           })
-        toast.success('Banner updated successfully.')
+        toast.success(t('banners.bannerUpdatedSuccessfully'))
       } else {
         await createBanner({
           body: {
@@ -181,12 +185,14 @@ export function BannersActionDialog({
           imageFile,
           imageMobileFile,
         })
-        toast.success('Banner created successfully.')
+        toast.success(t('banners.bannerCreatedSuccessfully'))
       }
       onOpenChange(false)
     } catch {
       toast.error(
-        isEdit ? 'Failed to update banner.' : 'Failed to create banner.'
+        isEdit
+          ? t('banners.failedToUpdateBanner')
+          : t('banners.failedToCreateBanner')
       )
     }
   }
@@ -203,10 +209,14 @@ export function BannersActionDialog({
     >
       <DialogContent className='sm:max-w-xl'>
         <DialogHeader className='text-start'>
-          <DialogTitle>{isEdit ? 'Edit Banner' : 'Add New Banner'}</DialogTitle>
+          <DialogTitle>
+            {isEdit ? t('banners.editBanner') : t('banners.addNewBanner')}
+          </DialogTitle>
           <DialogDescription>
-            {isEdit ? 'Update the banner here. ' : 'Create a new banner here. '}
-            Click save when you&apos;re done.
+            {isEdit
+              ? t('banners.updateTheBannerHere')
+              : t('banners.createANewBannerHere')}{' '}
+            {t('banners.clickSaveWhenYouReDone')}
           </DialogDescription>
         </DialogHeader>
         <div className='max-h-[65vh] w-[calc(100%+0.75rem)] overflow-y-auto py-1 pe-3'>
@@ -221,10 +231,12 @@ export function BannersActionDialog({
                 name='title'
                 render={({ field }) => (
                   <FormItem className={row}>
-                    <FormLabel className='col-span-2 text-end'>Title</FormLabel>
+                    <FormLabel className='col-span-2 text-end'>
+                      {t('banners.title')}
+                    </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder='Flash Sale 6.6'
+                        placeholder={t('banners.flashSale66')}
                         className='col-span-4'
                         autoComplete='off'
                         {...field}
@@ -240,11 +252,11 @@ export function BannersActionDialog({
                 render={({ field }) => (
                   <FormItem className={row}>
                     <FormLabel className='col-span-2 text-end'>
-                      Subtitle
+                      {t('banners.subtitle')}
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder='Optional'
+                        placeholder={t('banners.optional')}
                         className='col-span-4'
                         autoComplete='off'
                         {...field}
@@ -260,12 +272,12 @@ export function BannersActionDialog({
                 render={({ field }) => (
                   <FormItem className={row}>
                     <FormLabel className='col-span-2 text-end'>
-                      Position
+                      {t('banners.position')}
                     </FormLabel>
                     <SelectDropdown
                       defaultValue={field.value}
                       onValueChange={field.onChange}
-                      placeholder='Select position'
+                      placeholder={t('banners.selectPosition')}
                       className='col-span-4'
                       items={bannerPositions}
                     />
@@ -275,7 +287,7 @@ export function BannersActionDialog({
               />
 
               <BannerImageField
-                label='Desktop image'
+                label={t('banners.desktopImage')}
                 currentUrl={currentRow?.imageUrl ?? null}
                 file={imageFile}
                 onFileChange={(f) => {
@@ -286,7 +298,7 @@ export function BannersActionDialog({
                 error={imageError}
               />
               <BannerImageField
-                label='Mobile image'
+                label={t('banners.mobileImage')}
                 currentUrl={asString(currentRow?.imageMobileUrl)}
                 file={imageMobileFile}
                 onFileChange={setImageMobileFile}
@@ -299,12 +311,12 @@ export function BannersActionDialog({
                 render={({ field }) => (
                   <FormItem className={row}>
                     <FormLabel className='col-span-2 text-end'>
-                      Link type
+                      {t('banners.linkType')}
                     </FormLabel>
                     <SelectDropdown
                       defaultValue={field.value}
                       onValueChange={field.onChange}
-                      placeholder='Select link type'
+                      placeholder={t('banners.selectLinkType')}
                       className='col-span-4'
                       items={bannerLinkTypes}
                     />
@@ -318,7 +330,7 @@ export function BannersActionDialog({
                 render={({ field }) => (
                   <FormItem className={row}>
                     <FormLabel className='col-span-2 text-end'>
-                      Link value
+                      {t('banners.linkValue')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -338,7 +350,7 @@ export function BannersActionDialog({
                 render={({ field }) => (
                   <FormItem className={row}>
                     <FormLabel className='col-span-2 text-end'>
-                      Sort order
+                      {t('banners.sortOrder')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -358,7 +370,7 @@ export function BannersActionDialog({
                 render={({ field }) => (
                   <FormItem className={row}>
                     <FormLabel className='col-span-2 text-end'>
-                      Starts at
+                      {t('banners.startsAt')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -377,7 +389,7 @@ export function BannersActionDialog({
                 render={({ field }) => (
                   <FormItem className={row}>
                     <FormLabel className='col-span-2 text-end'>
-                      Ends at
+                      {t('banners.endsAt')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -396,7 +408,7 @@ export function BannersActionDialog({
                 render={({ field }) => (
                   <FormItem className={row}>
                     <FormLabel className='col-span-2 text-end'>
-                      Active
+                      {t('banners.active')}
                     </FormLabel>
                     <FormControl>
                       <Switch
@@ -412,7 +424,7 @@ export function BannersActionDialog({
         </div>
         <DialogFooter>
           <Button type='submit' form='banner-form' disabled={isPending}>
-            {isPending ? 'Saving…' : 'Save changes'}
+            {isPending ? t('banners.saving') : t('banners.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

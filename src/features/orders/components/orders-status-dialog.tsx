@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -43,14 +44,14 @@ const formSchema = z.object({
 type StatusForm = z.infer<typeof formSchema>
 
 const statusLabel: Record<OrderStatus, string> = {
-  pending: 'Pending',
-  confirmed: 'Confirmed',
-  processing: 'Processing',
-  shipped: 'Shipped',
-  delivered: 'Delivered',
-  cancelled: 'Cancelled',
-  partially_refunded: 'Partially Refunded',
-  refunded: 'Refunded',
+  pending: t('orders.pending'),
+  confirmed: t('orders.confirmed'),
+  processing: t('orders.processing'),
+  shipped: t('orders.shipped'),
+  delivered: t('orders.delivered'),
+  cancelled: t('orders.cancelled'),
+  partially_refunded: t('orders.partiallyRefunded'),
+  refunded: t('orders.refunded'),
 }
 
 type OrdersStatusDialogProps = {
@@ -82,10 +83,10 @@ export function OrdersStatusDialog({
       { id: currentRow.id, status: values.status },
       {
         onSuccess: () => {
-          toast.success('Order status updated successfully.')
+          toast.success(t('orders.orderStatusUpdatedSuccessfully'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to update order status.'),
+        onError: () => toast.error(t('orders.failedToUpdateOrderStatus')),
       }
     )
   }
@@ -100,8 +101,10 @@ export function OrdersStatusDialog({
     >
       <DialogContent className='sm:max-w-sm'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Update Order Status</DialogTitle>
-          <DialogDescription>Order #{currentRow.orderNumber}</DialogDescription>
+          <DialogTitle>{t('orders.updateOrderStatus')}</DialogTitle>
+          <DialogDescription>
+            {t('orders.order2', { orderNumber: currentRow.orderNumber })}
+          </DialogDescription>
         </DialogHeader>
         <Form {...form}>
           <form
@@ -114,11 +117,11 @@ export function OrdersStatusDialog({
               name='status'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Status</FormLabel>
+                  <FormLabel>{t('orders.status')}</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder='Select status' />
+                        <SelectValue placeholder={t('orders.selectStatus')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -137,7 +140,7 @@ export function OrdersStatusDialog({
         </Form>
         <DialogFooter>
           <Button type='submit' form='order-status-form' disabled={isPending}>
-            {isPending ? 'Saving...' : 'Save changes'}
+            {isPending ? t('orders.saving') : t('orders.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

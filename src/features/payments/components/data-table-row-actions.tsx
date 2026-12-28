@@ -1,5 +1,6 @@
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import { type Row } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { Eye, RefreshCw, Undo2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -30,7 +31,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
           className='flex h-8 w-8 p-0 data-[state=open]:bg-muted'
         >
           <DotsHorizontalIcon className='h-4 w-4' />
-          <span className='sr-only'>Open menu</span>
+          <span className='sr-only'>{t('payments.openMenu')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-44'>
@@ -40,7 +41,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
             setOpen('view')
           }}
         >
-          View Detail
+          {t('payments.viewDetail')}
           <DropdownMenuShortcut>
             <Eye size={16} />
           </DropdownMenuShortcut>
@@ -51,7 +52,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
             setOpen('update-status')
           }}
         >
-          Update Status
+          {t('payments.updateStatus')}
           <DropdownMenuShortcut>
             <RefreshCw size={16} />
           </DropdownMenuShortcut>
@@ -63,7 +64,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
             setOpen('refund')
           }}
         >
-          Refund
+          {t('payments.refund')}
           <DropdownMenuShortcut>
             <Undo2 size={16} />
           </DropdownMenuShortcut>

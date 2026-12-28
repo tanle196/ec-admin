@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
 import {
@@ -18,9 +19,9 @@ const statusVariant: Record<
 }
 
 const statusLabel: Record<RefundRequestStatus, string> = {
-  pending: 'Pending',
-  approved: 'Approved',
-  rejected: 'Rejected',
+  pending: t('refundRequests.pending'),
+  approved: t('refundRequests.approved'),
+  rejected: t('refundRequests.rejected'),
 }
 
 const formatVND = (amount: number) =>
@@ -32,7 +33,10 @@ export const refundRequestsColumns: ColumnDef<RefundRequestListItem>[] = [
   {
     accessorKey: 'id',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Request ID' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('refundRequests.requestId')}
+      />
     ),
     cell: ({ row }) => (
       <span className='font-mono text-xs text-muted-foreground'>
@@ -44,7 +48,10 @@ export const refundRequestsColumns: ColumnDef<RefundRequestListItem>[] = [
   {
     accessorKey: 'order_id',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Order ID' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('refundRequests.orderId')}
+      />
     ),
     cell: ({ row }) => (
       <span className='font-mono text-xs text-muted-foreground'>
@@ -55,7 +62,10 @@ export const refundRequestsColumns: ColumnDef<RefundRequestListItem>[] = [
   {
     accessorKey: 'status',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Status' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('refundRequests.status')}
+      />
     ),
     cell: ({ row }) => {
       const status = row.getValue('status') as RefundRequestStatus
@@ -68,7 +78,10 @@ export const refundRequestsColumns: ColumnDef<RefundRequestListItem>[] = [
   {
     accessorKey: 'amount',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Amount' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('refundRequests.amount')}
+      />
     ),
     cell: ({ row }) => (
       <span className='text-sm font-medium'>
@@ -80,7 +93,10 @@ export const refundRequestsColumns: ColumnDef<RefundRequestListItem>[] = [
   {
     accessorKey: 'reason',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Reason' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('refundRequests.reason')}
+      />
     ),
     cell: ({ row }) => (
       <span className='block max-w-64 truncate text-sm'>
@@ -91,7 +107,10 @@ export const refundRequestsColumns: ColumnDef<RefundRequestListItem>[] = [
   {
     accessorKey: 'createdAt',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Requested At' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('refundRequests.requestedAt')}
+      />
     ),
     cell: ({ row }) => {
       const date = row.getValue('createdAt') as Date

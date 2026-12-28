@@ -5,6 +5,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { cn } from '@/lib/utils'
 import {
   Select,
@@ -55,10 +56,10 @@ export function BannersTable() {
           }
         >
           <SelectTrigger className='h-8 w-44'>
-            <SelectValue placeholder='Position' />
+            <SelectValue placeholder={t('banners.position')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value={ALL}>All positions</SelectItem>
+            <SelectItem value={ALL}>{t('banners.allPositions')}</SelectItem>
             {bannerPositions.map((p) => (
               <SelectItem key={p.value} value={p.value}>
                 {p.label}
@@ -126,7 +127,7 @@ export function BannersTable() {
                     colSpan={columns.length}
                     className='h-24 text-center'
                   >
-                    No banners found.
+                    {t('banners.noBannersFound')}
                   </TableCell>
                 </TableRow>
               )}

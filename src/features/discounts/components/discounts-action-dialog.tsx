@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { z } from 'zod'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -29,9 +30,9 @@ import { type Discount } from '../data/schema'
 import { useCreateDiscount, useUpdateDiscount } from '../hooks'
 
 const formSchema = z.object({
-  code: z.string().min(1, 'Discount code is required.').toUpperCase(),
+  code: z.string().min(1, t('discounts.discountCodeIsRequired')).toUpperCase(),
   type: z.enum(['percent', 'fixed']),
-  value: z.coerce.number<number>().min(0, 'Value must be positive.'),
+  value: z.coerce.number<number>().min(0, t('discounts.valueMustBePositive')),
   minOrderValue: z.coerce.number<number>().min(0).optional(),
   usageLimit: z.coerce.number<number>().int().min(1).optional(),
   isActive: z.boolean().optional(),
@@ -109,19 +110,19 @@ export function DiscountsActionDialog({
         { id: currentRow.id, body },
         {
           onSuccess: () => {
-            toast.success('Discount updated successfully.')
+            toast.success(t('discounts.discountUpdatedSuccessfully'))
             onOpenChange(false)
           },
-          onError: () => toast.error('Failed to update discount.'),
+          onError: () => toast.error(t('discounts.failedToUpdateDiscount')),
         }
       )
     } else {
       createDiscount(body, {
         onSuccess: () => {
-          toast.success('Discount created successfully.')
+          toast.success(t('discounts.discountCreatedSuccessfully'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to create discount.'),
+        onError: () => toast.error(t('discounts.failedToCreateDiscount')),
       })
     }
   }
@@ -137,13 +138,15 @@ export function DiscountsActionDialog({
       <DialogContent className='sm:max-w-lg'>
         <DialogHeader className='text-start'>
           <DialogTitle>
-            {isEdit ? 'Edit Discount' : 'Add New Discount'}
+            {isEdit
+              ? t('discounts.editDiscount')
+              : t('discounts.addNewDiscount')}
           </DialogTitle>
           <DialogDescription>
             {isEdit
-              ? 'Update the discount here. '
-              : 'Create a new discount code here. '}
-            Click save when you&apos;re done.
+              ? t('discounts.updateTheDiscountHere')
+              : t('discounts.createANewDiscountCodeHere')}{' '}
+            {t('discounts.clickSaveWhenYouReDone')}
           </DialogDescription>
         </DialogHeader>
         <div className='max-h-[60vh] w-[calc(100%+0.75rem)] overflow-y-auto py-1 pe-3'>
@@ -158,7 +161,9 @@ export function DiscountsActionDialog({
                 name='code'
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
-                    <FormLabel className='col-span-2 text-end'>Code</FormLabel>
+                    <FormLabel className='col-span-2 text-end'>
+                      {t('discounts.code')}
+                    </FormLabel>
                     <FormControl>
                       <Input
                         placeholder='SUMMER20'
@@ -179,15 +184,17 @@ export function DiscountsActionDialog({
                 name='type'
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
-                    <FormLabel className='col-span-2 text-end'>Type</FormLabel>
+                    <FormLabel className='col-span-2 text-end'>
+                      {t('discounts.type')}
+                    </FormLabel>
                     <SelectDropdown
                       defaultValue={field.value}
                       onValueChange={field.onChange}
-                      placeholder='Select type'
+                      placeholder={t('discounts.selectType')}
                       className='col-span-4'
                       items={[
-                        { label: 'Percent (%)', value: 'percent' },
-                        { label: 'Fixed (VND)', value: 'fixed' },
+                        { label: t('discounts.percent'), value: 'percent' },
+                        { label: t('discounts.fixedVnd'), value: 'fixed' },
                       ]}
                     />
                     <FormMessage className='col-span-4 col-start-3' />
@@ -199,13 +206,17 @@ export function DiscountsActionDialog({
                 name='value'
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
-                    <FormLabel className='col-span-2 text-end'>Value</FormLabel>
+                    <FormLabel className='col-span-2 text-end'>
+                      {t('discounts.value')}
+                    </FormLabel>
                     <FormControl>
                       <Input
                         type='number'
                         min={0}
                         placeholder={
-                          discountType === 'percent' ? '0–100' : 'Amount in VND'
+                          discountType === 'percent'
+                            ? '0–100'
+                            : t('discounts.amountInVnd')
                         }
                         className='col-span-4'
                         {...field}
@@ -221,13 +232,13 @@ export function DiscountsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Min Order
+                      {t('discounts.minOrder')}
                     </FormLabel>
                     <FormControl>
                       <Input
                         type='number'
                         min={0}
-                        placeholder='Minimum order value (VND)'
+                        placeholder={t('discounts.minimumOrderValueVnd')}
                         className='col-span-4'
                         value={field.value ?? ''}
                         onChange={(e) =>
@@ -247,13 +258,13 @@ export function DiscountsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Usage Limit
+                      {t('discounts.usageLimit')}
                     </FormLabel>
                     <FormControl>
                       <Input
                         type='number'
                         min={1}
-                        placeholder='Unlimited if empty'
+                        placeholder={t('discounts.unlimitedIfEmpty')}
                         className='col-span-4'
                         value={field.value ?? ''}
                         onChange={(e) =>
@@ -273,7 +284,7 @@ export function DiscountsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Starts At
+                      {t('discounts.startsAt')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -292,7 +303,7 @@ export function DiscountsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Expires At
+                      {t('discounts.expiresAt')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -311,7 +322,7 @@ export function DiscountsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Active
+                      {t('discounts.active')}
                     </FormLabel>
                     <FormControl>
                       <Switch
@@ -327,7 +338,7 @@ export function DiscountsActionDialog({
         </div>
         <DialogFooter>
           <Button type='submit' form='discount-form' disabled={isPending}>
-            {isPending ? 'Saving...' : 'Save changes'}
+            {isPending ? t('discounts.saving') : t('discounts.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

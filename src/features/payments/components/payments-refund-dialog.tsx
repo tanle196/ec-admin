@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { z } from 'zod'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -46,16 +47,16 @@ const refundItemFormSchema = z.object({
 const formSchema = z
   .object({
     items: z.array(refundItemFormSchema),
-    reason: z.string().min(1, 'Reason is required.'),
+    reason: z.string().min(1, t('payments.reasonIsRequired')),
   })
   .refine((data) => data.items.some((item) => item.quantity > 0), {
-    message: 'Select at least one item to refund.',
+    message: t('payments.selectAtLeastOneItemTo'),
     path: ['items'],
   })
   .refine(
     (data) => data.items.every((item) => item.quantity <= item.maxQuantity),
     {
-      message: 'Quantity cannot exceed the ordered quantity.',
+      message: t('payments.quantityCannotExceedTheOrderedQuantity'),
       path: ['items'],
     }
   )
@@ -119,10 +120,10 @@ export function PaymentsRefundDialog({
       },
       {
         onSuccess: () => {
-          toast.success('Refund created successfully.')
+          toast.success(t('payments.refundCreatedSuccessfully'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to create refund.'),
+        onError: () => toast.error(t('payments.failedToCreateRefund')),
       }
     )
   }
@@ -137,16 +138,16 @@ export function PaymentsRefundDialog({
     >
       <DialogContent className='sm:max-w-lg'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Refund Payment</DialogTitle>
+          <DialogTitle>{t('payments.refundPayment')}</DialogTitle>
           <DialogDescription>
-            Payment ID:{' '}
+            {t('payments.paymentId2')}{' '}
             <span className='font-mono text-xs'>{currentRow.id}</span>
           </DialogDescription>
         </DialogHeader>
 
         {isLoading && (
           <div className='flex h-24 items-center justify-center text-muted-foreground'>
-            Loading order items...
+            {t('payments.loadingOrderItems')}
           </div>
         )}
 
@@ -161,10 +162,12 @@ export function PaymentsRefundDialog({
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Product</TableHead>
-                      <TableHead className='w-20 text-right'>Ordered</TableHead>
+                      <TableHead>{t('payments.product')}</TableHead>
+                      <TableHead className='w-20 text-right'>
+                        {t('payments.ordered')}
+                      </TableHead>
                       <TableHead className='w-24 text-right'>
-                        Refund Qty
+                        {t('payments.refundQty')}
                       </TableHead>
                     </TableRow>
                   </TableHeader>
@@ -212,9 +215,12 @@ export function PaymentsRefundDialog({
                 name='reason'
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Reason</FormLabel>
+                    <FormLabel>{t('payments.reason')}</FormLabel>
                     <FormControl>
-                      <Textarea placeholder='Enter refund reason' {...field} />
+                      <Textarea
+                        placeholder={t('payments.enterRefundReason')}
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -222,7 +228,7 @@ export function PaymentsRefundDialog({
               />
 
               <p className='text-sm text-muted-foreground'>
-                Payment amount:{' '}
+                {t('payments.paymentAmount')}{' '}
                 <span className='font-medium'>
                   {formatVND(currentRow.amount)}
                 </span>
@@ -237,7 +243,7 @@ export function PaymentsRefundDialog({
             form='payment-refund-form'
             disabled={isPending || isLoading}
           >
-            {isPending ? 'Processing...' : 'Confirm Refund'}
+            {isPending ? t('payments.processing') : t('payments.confirmRefund')}
           </Button>
         </DialogFooter>
       </DialogContent>

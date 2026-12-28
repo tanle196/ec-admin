@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import {
   Dialog,
@@ -44,11 +45,11 @@ const refundStatusVariant: Record<
 
 const methodLabel: Record<PaymentMethod, string> = {
   cod: 'COD',
-  vnpay: 'VNPay',
-  momo: 'MoMo',
-  zalopay: 'ZaloPay',
-  stripe: 'Stripe',
-  bank_transfer: 'Bank Transfer',
+  vnpay: t('payments.vnpay'),
+  momo: t('payments.momo'),
+  zalopay: t('payments.zalopay'),
+  stripe: t('payments.stripe'),
+  bank_transfer: t('payments.bankTransfer'),
 }
 
 const formatVND = (amount: number) =>
@@ -74,12 +75,12 @@ export function PaymentsDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='sm:max-w-lg'>
         <DialogHeader>
-          <DialogTitle>Payment Detail</DialogTitle>
+          <DialogTitle>{t('payments.paymentDetail')}</DialogTitle>
         </DialogHeader>
 
         {isLoading && (
           <div className='flex h-24 items-center justify-center text-muted-foreground'>
-            Loading payment details...
+            {t('payments.loadingPaymentDetails')}
           </div>
         )}
 
@@ -87,17 +88,19 @@ export function PaymentsDetailDialog({
           <div className='space-y-3 text-sm'>
             <div className='grid grid-cols-2 gap-3'>
               <div>
-                <p className='text-muted-foreground'>Payment ID</p>
+                <p className='text-muted-foreground'>
+                  {t('payments.paymentId')}
+                </p>
                 <p className='mt-1 font-mono text-xs break-all'>{payment.id}</p>
               </div>
               <div>
-                <p className='text-muted-foreground'>Order ID</p>
+                <p className='text-muted-foreground'>{t('payments.orderId')}</p>
                 <p className='mt-1 font-mono text-xs break-all'>
                   {payment.order_id}
                 </p>
               </div>
               <div>
-                <p className='text-muted-foreground'>Status</p>
+                <p className='text-muted-foreground'>{t('payments.status')}</p>
                 <Badge
                   variant={statusVariant[payment.status]}
                   className='mt-1 capitalize'
@@ -106,32 +109,38 @@ export function PaymentsDetailDialog({
                 </Badge>
               </div>
               <div>
-                <p className='text-muted-foreground'>Method</p>
+                <p className='text-muted-foreground'>{t('payments.method')}</p>
                 <p className='mt-1 font-medium'>
                   {methodLabel[payment.method]}
                 </p>
               </div>
               <div>
-                <p className='text-muted-foreground'>Amount</p>
+                <p className='text-muted-foreground'>{t('payments.amount')}</p>
                 <p className='mt-1 font-semibold'>
                   {formatVND(payment.amount)}
                 </p>
               </div>
               <div>
-                <p className='text-muted-foreground'>Created At</p>
+                <p className='text-muted-foreground'>
+                  {t('payments.createdAt')}
+                </p>
                 <p className='mt-1'>
                   {format(payment.createdAt, 'dd/MM/yyyy HH:mm')}
                 </p>
               </div>
               {payment.paidAt && (
                 <div>
-                  <p className='text-muted-foreground'>Paid At</p>
+                  <p className='text-muted-foreground'>
+                    {t('payments.paidAt')}
+                  </p>
                   <p className='mt-1'>{String(payment.paidAt)}</p>
                 </div>
               )}
               {payment.transactionId && (
                 <div className='col-span-2'>
-                  <p className='text-muted-foreground'>Transaction ID</p>
+                  <p className='text-muted-foreground'>
+                    {t('payments.transactionId')}
+                  </p>
                   <p className='mt-1 font-mono text-xs break-all'>
                     {String(payment.transactionId)}
                   </p>
@@ -141,17 +150,23 @@ export function PaymentsDetailDialog({
 
             {refunds && refunds.length > 0 && (
               <div>
-                <h4 className='mb-2 text-sm font-semibold'>Refund History</h4>
+                <h4 className='mb-2 text-sm font-semibold'>
+                  {t('payments.refundHistory')}
+                </h4>
                 <div className='rounded-md border'>
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Reason</TableHead>
+                        <TableHead>{t('payments.reason')}</TableHead>
                         <TableHead className='w-28 text-right'>
-                          Amount
+                          {t('payments.amount')}
                         </TableHead>
-                        <TableHead className='w-28'>Status</TableHead>
-                        <TableHead className='w-32'>Date</TableHead>
+                        <TableHead className='w-28'>
+                          {t('payments.status')}
+                        </TableHead>
+                        <TableHead className='w-32'>
+                          {t('payments.date')}
+                        </TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
