@@ -1,6 +1,7 @@
 'use client'
 
 import { AxiosError } from 'axios'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -24,16 +25,14 @@ export function PermissionsDeleteDialog({
   const handleDelete = () => {
     deletePermission(currentRow.id, {
       onSuccess: () => {
-        toast.success('Permission deleted successfully.')
+        toast.success(t('permissions.permissionDeletedSuccessfully'))
         onOpenChange(false)
       },
       onError: (error) => {
         if (error instanceof AxiosError && error.response?.status === 409) {
-          toast.error(
-            'Cannot delete: this permission is assigned to one or more roles.'
-          )
+          toast.error(t('permissions.cannotDeleteThisPermissionIsAssigned'))
         } else {
-          toast.error('Failed to delete permission.')
+          toast.error(t('permissions.failedToDeletePermission'))
         }
       },
     })
@@ -52,7 +51,7 @@ export function PermissionsDeleteDialog({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete Permission
+          {t('permissions.deletePermission')}
         </span>
       }
       desc={
@@ -65,23 +64,23 @@ export function PermissionsDeleteDialog({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete the permission{' '}
+            {t('permissions.areYouSureYouWantTo')}{' '}
             <span className='font-bold'>
               {currentRow.module}:{currentRow.action}
             </span>
             ?
             <br />
-            This action cannot be undone.
+            {t('permissions.thisActionCannotBeUndone')}
           </p>
           <Alert variant='destructive'>
-            <AlertTitle>Warning!</AlertTitle>
+            <AlertTitle>{t('permissions.warning')}</AlertTitle>
             <AlertDescription>
-              This will remove the permission from all roles that use it.
+              {t('permissions.thisWillRemoveThePermissionFrom')}
             </AlertDescription>
           </Alert>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('permissions.delete')}
       destructive
     />
   )

@@ -23,6 +23,8 @@ export default defineConfig({
   },
   test: {
     silent: 'passed-only',
+    // Initialise i18next before test modules evaluate `t()` at load time.
+    setupFiles: ['./src/lib/i18n.ts'],
     unstubEnvs: true,
     browser: {
       enabled: true,

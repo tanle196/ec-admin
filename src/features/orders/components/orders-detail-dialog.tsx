@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import {
   Dialog,
@@ -53,12 +54,14 @@ export function OrdersDetailDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='sm:max-w-2xl'>
         <DialogHeader>
-          <DialogTitle>Order #{currentRow.orderNumber}</DialogTitle>
+          <DialogTitle>
+            {t('orders.order2', { orderNumber: currentRow.orderNumber })}
+          </DialogTitle>
         </DialogHeader>
 
         {isLoading && (
           <div className='flex h-24 items-center justify-center text-muted-foreground'>
-            Loading order details...
+            {t('orders.loadingOrderDetails')}
           </div>
         )}
 
@@ -66,7 +69,7 @@ export function OrdersDetailDialog({
           <div className='max-h-[70vh] space-y-4 overflow-y-auto pe-1'>
             <div className='grid grid-cols-2 gap-3 text-sm'>
               <div>
-                <p className='text-muted-foreground'>Status</p>
+                <p className='text-muted-foreground'>{t('orders.status')}</p>
                 <Badge
                   variant={statusVariant[order.status]}
                   className='mt-1 capitalize'
@@ -75,35 +78,41 @@ export function OrdersDetailDialog({
                 </Badge>
               </div>
               <div>
-                <p className='text-muted-foreground'>Created</p>
+                <p className='text-muted-foreground'>{t('orders.created')}</p>
                 <p className='mt-1 font-medium'>
                   {format(order.createdAt, 'dd/MM/yyyy HH:mm')}
                 </p>
               </div>
               <div>
-                <p className='text-muted-foreground'>User ID</p>
+                <p className='text-muted-foreground'>{t('orders.userId')}</p>
                 <p className='mt-1 font-mono text-xs'>{order.user_id}</p>
               </div>
               {order.notes && (
                 <div>
-                  <p className='text-muted-foreground'>Notes</p>
+                  <p className='text-muted-foreground'>{t('orders.notes')}</p>
                   <p className='mt-1'>{String(order.notes)}</p>
                 </div>
               )}
             </div>
 
             <div>
-              <h4 className='mb-2 text-sm font-semibold'>Items</h4>
+              <h4 className='mb-2 text-sm font-semibold'>
+                {t('orders.items')}
+              </h4>
               <div className='rounded-md border'>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Product</TableHead>
-                      <TableHead className='w-20 text-right'>Qty</TableHead>
-                      <TableHead className='w-32 text-right'>
-                        Unit Price
+                      <TableHead>{t('orders.product')}</TableHead>
+                      <TableHead className='w-20 text-right'>
+                        {t('orders.qty')}
                       </TableHead>
-                      <TableHead className='w-32 text-right'>Total</TableHead>
+                      <TableHead className='w-32 text-right'>
+                        {t('orders.unitPrice')}
+                      </TableHead>
+                      <TableHead className='w-32 text-right'>
+                        {t('orders.total')}
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -136,7 +145,7 @@ export function OrdersDetailDialog({
             {order.discounts.length > 0 && (
               <div>
                 <h4 className='mb-2 text-sm font-semibold'>
-                  Applied Discounts
+                  {t('orders.appliedDiscounts')}
                 </h4>
                 <div className='space-y-1'>
                   {order.discounts.map((d) => (
@@ -158,21 +167,25 @@ export function OrdersDetailDialog({
 
             <div className='space-y-1 border-t pt-3 text-sm'>
               <div className='flex justify-between'>
-                <span className='text-muted-foreground'>Subtotal</span>
+                <span className='text-muted-foreground'>
+                  {t('orders.subtotal')}
+                </span>
                 <span>{formatVND(order.subtotal)}</span>
               </div>
               <div className='flex justify-between'>
-                <span className='text-muted-foreground'>Shipping Fee</span>
+                <span className='text-muted-foreground'>
+                  {t('orders.shippingFee')}
+                </span>
                 <span>{formatVND(order.shippingFee)}</span>
               </div>
               {order.discount > 0 && (
                 <div className='flex justify-between text-green-600'>
-                  <span>Discount</span>
+                  <span>{t('orders.discount')}</span>
                   <span>-{formatVND(order.discount)}</span>
                 </div>
               )}
               <div className='flex justify-between border-t pt-1 font-semibold'>
-                <span>Total</span>
+                <span>{t('orders.total')}</span>
                 <span>{formatVND(order.total)}</span>
               </div>
             </div>

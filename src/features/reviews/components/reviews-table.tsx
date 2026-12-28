@@ -5,6 +5,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { cn } from '@/lib/utils'
 import {
   Table,
@@ -98,7 +99,7 @@ export function ReviewsTable() {
                   colSpan={columns.length}
                   className='h-24 text-center'
                 >
-                  No reviews found.
+                  {t('reviews.noReviewsFound')}
                 </TableCell>
               </TableRow>
             )}

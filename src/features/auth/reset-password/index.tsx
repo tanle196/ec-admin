@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { t } from 'i18next'
 import {
   Card,
   CardContent,
@@ -20,21 +21,23 @@ export function ResetPassword({ token }: ResetPasswordProps) {
       <Card className='max-w-sm gap-4 sm:min-w-sm'>
         <CardHeader>
           <CardTitle className='text-lg tracking-tight'>
-            Reset Password
+            {t('auth.resetPassword')}
           </CardTitle>
-          <CardDescription>Enter your new password below.</CardDescription>
+          <CardDescription>
+            {t('auth.enterYourNewPasswordBelow')}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <ResetPasswordForm token={token} />
         </CardContent>
         <CardFooter>
           <p className='mx-auto px-8 text-center text-sm text-balance text-muted-foreground'>
-            Remember your password?{' '}
+            {t('auth.rememberYourPassword')}{' '}
             <Link
               to='/sign-in'
               className='underline underline-offset-4 hover:text-primary'
             >
-              Sign in
+              {t('auth.signIn')}
             </Link>
             .
           </p>

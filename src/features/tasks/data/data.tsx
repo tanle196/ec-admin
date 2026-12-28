@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import {
   ArrowDown,
   ArrowRight,
@@ -13,41 +14,41 @@ import {
 export const labels = [
   {
     value: 'bug',
-    label: 'Bug',
+    label: t('tasks.bug'),
   },
   {
     value: 'feature',
-    label: 'Feature',
+    label: t('tasks.feature'),
   },
   {
     value: 'documentation',
-    label: 'Documentation',
+    label: t('tasks.documentation'),
   },
 ]
 
 export const statuses = [
   {
-    label: 'Backlog',
+    label: t('tasks.backlog'),
     value: 'backlog' as const,
     icon: HelpCircle,
   },
   {
-    label: 'Todo',
+    label: t('tasks.todo'),
     value: 'todo' as const,
     icon: Circle,
   },
   {
-    label: 'In Progress',
+    label: t('tasks.inProgress'),
     value: 'in progress' as const,
     icon: Timer,
   },
   {
-    label: 'Done',
+    label: t('tasks.done'),
     value: 'done' as const,
     icon: CheckCircle,
   },
   {
-    label: 'Canceled',
+    label: t('tasks.canceled'),
     value: 'canceled' as const,
     icon: CircleOff,
   },
@@ -55,22 +56,22 @@ export const statuses = [
 
 export const priorities = [
   {
-    label: 'Low',
+    label: t('tasks.low'),
     value: 'low' as const,
     icon: ArrowDown,
   },
   {
-    label: 'Medium',
+    label: t('tasks.medium'),
     value: 'medium' as const,
     icon: ArrowRight,
   },
   {
-    label: 'High',
+    label: t('tasks.high'),
     value: 'high' as const,
     icon: ArrowUp,
   },
   {
-    label: 'Critical',
+    label: t('tasks.critical'),
     value: 'critical' as const,
     icon: AlertCircle,
   },

@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t as i18nT } from 'i18next'
 import { X } from 'lucide-react'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
@@ -34,20 +35,20 @@ import { type Product } from '../data/schema'
 import { useCreateProduct, useUpdateProduct } from '../hooks'
 
 const statusOptions = [
-  { label: 'Draft', value: 'draft' },
-  { label: 'Published', value: 'published' },
-  { label: 'Archived', value: 'archived' },
+  { label: i18nT('products.draft'), value: 'draft' },
+  { label: i18nT('products.published'), value: 'published' },
+  { label: i18nT('products.archived'), value: 'archived' },
 ]
 
 const formSchema = z.object({
-  name: z.string().min(1, 'Product name is required.'),
+  name: z.string().min(1, i18nT('products.productNameIsRequired')),
   slug: z.string().optional(),
-  category_id: z.string().min(1, 'Category is required.'),
+  category_id: z.string().min(1, i18nT('products.categoryIsRequired')),
   description: z.string().optional(),
   basePrice: z.coerce
     .number<number>()
-    .min(0, 'Price must be a non-negative number.'),
-  sku: z.string().min(1, 'SKU is required.'),
+    .min(0, i18nT('products.priceMustBeANonNegative')),
+  sku: z.string().min(1, i18nT('products.skuIsRequired')),
   status: z.enum(['draft', 'published', 'archived']).optional(),
   isFeatured: z.boolean().optional(),
   tagIds: z.array(z.string()).optional(),
@@ -129,19 +130,19 @@ export function ProductsActionDialog({
         { id: currentRow.id, body },
         {
           onSuccess: () => {
-            toast.success('Product updated successfully.')
+            toast.success(i18nT('products.productUpdatedSuccessfully'))
             onOpenChange(false)
           },
-          onError: () => toast.error('Failed to update product.'),
+          onError: () => toast.error(i18nT('products.failedToUpdateProduct')),
         }
       )
     } else {
       createProduct(body, {
         onSuccess: () => {
-          toast.success('Product created successfully.')
+          toast.success(i18nT('products.productCreatedSuccessfully'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to create product.'),
+        onError: () => toast.error(i18nT('products.failedToCreateProduct')),
       })
     }
   }
@@ -157,11 +158,15 @@ export function ProductsActionDialog({
       <DialogContent className='sm:max-w-lg'>
         <DialogHeader className='text-start'>
           <DialogTitle>
-            {isEdit ? 'Edit Product' : 'Add New Product'}
+            {isEdit
+              ? i18nT('products.editProduct')
+              : i18nT('products.addNewProduct')}
           </DialogTitle>
           <DialogDescription>
-            {isEdit ? 'Update the product here. ' : 'Create new product here. '}
-            Click save when you&apos;re done.
+            {isEdit
+              ? i18nT('products.updateTheProductHere')
+              : i18nT('products.createNewProductHere')}{' '}
+            {i18nT('products.clickSaveWhenYouReDone')}
           </DialogDescription>
         </DialogHeader>
         <div className='max-h-[60vh] w-[calc(100%+0.75rem)] overflow-y-auto py-1 pe-3'>
@@ -176,10 +181,12 @@ export function ProductsActionDialog({
                 name='name'
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
-                    <FormLabel className='col-span-2 text-end'>Name</FormLabel>
+                    <FormLabel className='col-span-2 text-end'>
+                      {i18nT('products.name')}
+                    </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder='iPhone 15 Pro'
+                        placeholder={i18nT('products.iphone15Pro')}
                         className='col-span-4'
                         autoComplete='off'
                         {...field}
@@ -197,7 +204,7 @@ export function ProductsActionDialog({
                     <FormLabel className='col-span-2 text-end'>SKU</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder='IPH-15-PRO'
+                        placeholder={i18nT('products.iph15Pro')}
                         className='col-span-4 font-mono text-sm'
                         autoComplete='off'
                         {...field}
@@ -212,10 +219,12 @@ export function ProductsActionDialog({
                 name='slug'
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
-                    <FormLabel className='col-span-2 text-end'>Slug</FormLabel>
+                    <FormLabel className='col-span-2 text-end'>
+                      {i18nT('products.slug')}
+                    </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder='iphone-15-pro (auto-generated)'
+                        placeholder={i18nT('products.iphone15ProAutoGenerated')}
                         className='col-span-4 font-mono text-sm'
                         autoComplete='off'
                         {...field}
@@ -231,12 +240,12 @@ export function ProductsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Category
+                      {i18nT('products.category')}
                     </FormLabel>
                     <SelectDropdown
                       defaultValue={field.value}
                       onValueChange={field.onChange}
-                      placeholder='Select category'
+                      placeholder={i18nT('products.selectCategory')}
                       className='col-span-4'
                       items={categoryOptions}
                     />
@@ -250,7 +259,7 @@ export function ProductsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Base Price
+                      {i18nT('products.basePrice')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -272,12 +281,12 @@ export function ProductsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Status
+                      {i18nT('products.status')}
                     </FormLabel>
                     <SelectDropdown
                       defaultValue={field.value}
                       onValueChange={field.onChange}
-                      placeholder='Select status'
+                      placeholder={i18nT('products.selectStatus')}
                       className='col-span-4'
                       items={statusOptions}
                     />
@@ -291,11 +300,11 @@ export function ProductsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-start space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 pt-2 text-end'>
-                      Description
+                      {i18nT('products.description')}
                     </FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder='Optional description...'
+                        placeholder={i18nT('products.optionalDescription')}
                         className='col-span-4 resize-none'
                         rows={3}
                         {...field}
@@ -320,12 +329,12 @@ export function ProductsActionDialog({
                   return (
                     <FormItem className='grid grid-cols-6 items-start space-y-0 gap-x-4 gap-y-1'>
                       <FormLabel className='col-span-2 pt-1.5 text-end'>
-                        Tags
+                        {i18nT('products.tags')}
                       </FormLabel>
                       <div className='col-span-4 flex flex-wrap gap-1.5'>
                         {allTags.length === 0 && (
                           <span className='text-xs text-muted-foreground'>
-                            No tags available.
+                            {i18nT('products.noTagsAvailable')}
                           </span>
                         )}
                         {allTags.map((tag) => {
@@ -354,7 +363,7 @@ export function ProductsActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Featured
+                      {i18nT('products.featured')}
                     </FormLabel>
                     <FormControl>
                       <Switch
@@ -370,7 +379,9 @@ export function ProductsActionDialog({
         </div>
         <DialogFooter>
           <Button type='submit' form='product-form' disabled={isPending}>
-            {isPending ? 'Saving...' : 'Save changes'}
+            {isPending
+              ? i18nT('products.saving')
+              : i18nT('products.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

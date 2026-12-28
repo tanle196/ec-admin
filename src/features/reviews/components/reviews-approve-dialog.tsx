@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -27,10 +28,10 @@ export function ReviewsApproveDialog({
   const handleApprove = () => {
     approve(currentRow.id, {
       onSuccess: () => {
-        toast.success('Review approved successfully.')
+        toast.success(t('reviews.reviewApprovedSuccessfully'))
         onOpenChange(false)
       },
-      onError: () => toast.error('Failed to approve review.'),
+      onError: () => toast.error(t('reviews.failedToApproveReview')),
     })
   }
 
@@ -38,10 +39,9 @@ export function ReviewsApproveDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='sm:max-w-sm'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Approve Review</DialogTitle>
+          <DialogTitle>{t('reviews.approveReview')}</DialogTitle>
           <DialogDescription>
-            Approve this review so it becomes publicly visible on the product
-            page.
+            {t('reviews.approveThisReviewSoItBecomes')}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -50,10 +50,10 @@ export function ReviewsApproveDialog({
             onClick={() => onOpenChange(false)}
             disabled={isPending}
           >
-            Cancel
+            {t('reviews.cancel')}
           </Button>
           <Button onClick={handleApprove} disabled={isPending}>
-            {isPending ? 'Approving...' : 'Approve'}
+            {isPending ? t('reviews.approving') : t('reviews.approve')}
           </Button>
         </DialogFooter>
       </DialogContent>

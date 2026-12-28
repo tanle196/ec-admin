@@ -5,6 +5,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { cn } from '@/lib/utils'
 import {
   Table,
@@ -86,7 +87,7 @@ export function ProductsTable() {
           ) : (
             <TableRow>
               <TableCell colSpan={columns.length} className='h-24 text-center'>
-                No products found.
+                {t('products.noProductsFound')}
               </TableCell>
             </TableRow>
           )}

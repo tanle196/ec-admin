@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import {
   Pencil,
   Plus,
@@ -53,13 +54,13 @@ import {
 
 // ── Shared schema ──────────────────────────────────────────────────────────────
 const variantSchema = z.object({
-  name: z.string().min(1, 'Variant name is required.'),
-  sku: z.string().min(1, 'SKU is required.'),
-  price: z.coerce.number<number>().min(0, 'Price must be non-negative.'),
+  name: z.string().min(1, t('products.variantNameIsRequired')),
+  sku: z.string().min(1, t('products.skuIsRequired')),
+  price: z.coerce.number<number>().min(0, t('products.priceMustBeNonNegative')),
   stock: z.coerce
     .number<number>()
     .int()
-    .min(0, 'Stock must be non-negative.')
+    .min(0, t('products.stockMustBeNonNegative'))
     .optional(),
   isActive: z.boolean().optional(),
 })
@@ -86,11 +87,11 @@ function AddVariantForm({
       { id: productId, body: values },
       {
         onSuccess: () => {
-          toast.success('Variant added.')
+          toast.success(t('products.variantAdded'))
           form.reset({ name: '', sku: '', price: 0, stock: 0, isActive: true })
           onAdded()
         },
-        onError: () => toast.error('Failed to add variant.'),
+        onError: () => toast.error(t('products.failedToAddVariant')),
       }
     )
   }
@@ -104,10 +105,10 @@ function AddVariantForm({
             name='name'
             render={({ field }) => (
               <FormItem>
-                <FormLabel className='text-xs'>Name</FormLabel>
+                <FormLabel className='text-xs'>{t('products.name')}</FormLabel>
                 <FormControl>
                   <Input
-                    placeholder='e.g. 128GB / Black'
+                    placeholder={t('products.eG128gbBlack')}
                     className='h-8 text-sm'
                     autoComplete='off'
                     {...field}
@@ -125,7 +126,7 @@ function AddVariantForm({
                 <FormLabel className='text-xs'>SKU</FormLabel>
                 <FormControl>
                   <Input
-                    placeholder='VAR-001'
+                    placeholder={t('products.var001')}
                     className='h-8 font-mono text-xs'
                     autoComplete='off'
                     {...field}
@@ -140,7 +141,7 @@ function AddVariantForm({
             name='price'
             render={({ field }) => (
               <FormItem>
-                <FormLabel className='text-xs'>Price</FormLabel>
+                <FormLabel className='text-xs'>{t('products.price')}</FormLabel>
                 <FormControl>
                   <Input
                     type='number'
@@ -159,7 +160,7 @@ function AddVariantForm({
             name='stock'
             render={({ field }) => (
               <FormItem>
-                <FormLabel className='text-xs'>Stock</FormLabel>
+                <FormLabel className='text-xs'>{t('products.stock')}</FormLabel>
                 <FormControl>
                   <Input
                     type='number'
@@ -179,7 +180,9 @@ function AddVariantForm({
             name='isActive'
             render={({ field }) => (
               <FormItem className='flex items-center gap-2 space-y-0'>
-                <FormLabel className='text-xs'>Active</FormLabel>
+                <FormLabel className='text-xs'>
+                  {t('products.active')}
+                </FormLabel>
                 <FormControl>
                   <Switch
                     checked={field.value}
@@ -192,7 +195,7 @@ function AddVariantForm({
           />
           <Button type='submit' size='sm' disabled={isPending}>
             <Plus size={14} className='mr-1' />
-            {isPending ? 'Adding...' : 'Add Variant'}
+            {isPending ? t('products.adding') : t('products.addVariant')}
           </Button>
         </div>
       </form>
@@ -228,10 +231,10 @@ function EditVariantRow({
       { id: productId, variantId: variant.id, body: values },
       {
         onSuccess: () => {
-          toast.success('Variant updated.')
+          toast.success(t('products.variantUpdated'))
           onDone()
         },
-        onError: () => toast.error('Failed to update variant.'),
+        onError: () => toast.error(t('products.failedToUpdateVariant')),
       }
     )
   }
@@ -246,7 +249,9 @@ function EditVariantRow({
               name='name'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className='text-xs'>Name</FormLabel>
+                  <FormLabel className='text-xs'>
+                    {t('products.name')}
+                  </FormLabel>
                   <FormControl>
                     <Input
                       className='h-8 text-sm'
@@ -280,7 +285,9 @@ function EditVariantRow({
               name='price'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className='text-xs'>Price</FormLabel>
+                  <FormLabel className='text-xs'>
+                    {t('products.price')}
+                  </FormLabel>
                   <FormControl>
                     <Input
                       type='number'
@@ -299,7 +306,9 @@ function EditVariantRow({
               name='stock'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className='text-xs'>Stock</FormLabel>
+                  <FormLabel className='text-xs'>
+                    {t('products.stock')}
+                  </FormLabel>
                   <FormControl>
                     <Input
                       type='number'
@@ -319,7 +328,9 @@ function EditVariantRow({
               name='isActive'
               render={({ field }) => (
                 <FormItem className='flex items-center gap-2 space-y-0'>
-                  <FormLabel className='text-xs'>Active</FormLabel>
+                  <FormLabel className='text-xs'>
+                    {t('products.active')}
+                  </FormLabel>
                   <FormControl>
                     <Switch
                       checked={field.value}
@@ -333,11 +344,11 @@ function EditVariantRow({
             <div className='flex gap-2'>
               <Button type='button' variant='ghost' size='sm' onClick={onDone}>
                 <X size={14} className='mr-1' />
-                Cancel
+                {t('products.cancel')}
               </Button>
               <Button type='submit' size='sm' disabled={isPending}>
                 <Check size={14} className='mr-1' />
-                {isPending ? 'Saving...' : 'Save'}
+                {isPending ? t('products.saving') : t('products.save')}
               </Button>
             </div>
           </div>
@@ -354,7 +365,10 @@ const imageUploadSchema = z.object({
 })
 
 const imageUrlSchema = z.object({
-  url: z.string().url('Must be a valid URL.').min(1, 'Image URL is required.'),
+  url: z
+    .string()
+    .url(t('products.mustBeAValidUrl'))
+    .min(1, t('products.imageUrlIsRequired')),
   alt: z.string().optional(),
   isPrimary: z.boolean().optional(),
 })
@@ -408,7 +422,7 @@ function VariantImagesPanel({
 
   const onSubmitUpload = (values: ImageUploadForm) => {
     if (!imageFile) {
-      toast.error('Please select a file.')
+      toast.error(t('products.pleaseSelectAFile'))
       return
     }
     uploadImage(
@@ -421,11 +435,11 @@ function VariantImagesPanel({
       },
       {
         onSuccess: () => {
-          toast.success('Image uploaded.')
+          toast.success(t('products.imageUploaded'))
           uploadForm.reset({ alt: '', isPrimary: false })
           handleClearFile()
         },
-        onError: () => toast.error('Failed to upload image.'),
+        onError: () => toast.error(t('products.failedToUploadImage')),
       }
     )
   }
@@ -443,10 +457,10 @@ function VariantImagesPanel({
       },
       {
         onSuccess: () => {
-          toast.success('Image added.')
+          toast.success(t('products.imageAdded'))
           urlForm.reset({ url: '', alt: '', isPrimary: false })
         },
-        onError: () => toast.error('Failed to add image.'),
+        onError: () => toast.error(t('products.failedToAddImage')),
       }
     )
   }
@@ -456,8 +470,8 @@ function VariantImagesPanel({
     removeImage(
       { id: productId, imageId },
       {
-        onSuccess: () => toast.success('Image removed.'),
-        onError: () => toast.error('Failed to remove image.'),
+        onSuccess: () => toast.success(t('products.imageRemoved')),
+        onError: () => toast.error(t('products.failedToRemoveImage')),
         onSettled: () => setRemovingId(null),
       }
     )
@@ -467,14 +481,14 @@ function VariantImagesPanel({
     <div className='space-y-3 rounded-md border bg-muted/40 p-3'>
       <div className='flex items-center justify-between'>
         <p className='text-sm font-medium'>
-          Images —{' '}
+          {t('products.images2')}{' '}
           <span className='font-normal text-muted-foreground'>
             {variant.name}
           </span>
         </p>
         <Button type='button' variant='ghost' size='sm' onClick={onDone}>
           <X size={14} className='mr-1' />
-          Close
+          {t('products.close')}
         </Button>
       </div>
 
@@ -514,7 +528,7 @@ function VariantImagesPanel({
       )}
       {images.length === 0 && (
         <p className='text-xs text-muted-foreground'>
-          No images for this variant yet.
+          {t('products.noImagesForThisVariantYet')}
         </p>
       )}
 
@@ -522,7 +536,7 @@ function VariantImagesPanel({
         <TabsList className='mb-2 h-8'>
           <TabsTrigger value='upload' className='text-xs'>
             <UploadCloud size={12} className='mr-1' />
-            Upload
+            {t('products.upload')}
           </TabsTrigger>
           <TabsTrigger value='url' className='text-xs'>
             <Plus size={12} className='mr-1' />
@@ -541,7 +555,7 @@ function VariantImagesPanel({
                   <div className='relative w-fit'>
                     <img
                       src={imagePreview}
-                      alt='Preview'
+                      alt={t('products.preview')}
                       className='h-12 w-12 rounded-md border bg-muted object-cover'
                     />
                     <Button
@@ -572,7 +586,9 @@ function VariantImagesPanel({
                   size='sm'
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  {imageFile ? 'Change file' : 'Choose file'}
+                  {imageFile
+                    ? t('products.changeFile')
+                    : t('products.chooseFile')}
                 </Button>
               </div>
               <div className='flex items-center gap-3'>
@@ -583,7 +599,7 @@ function VariantImagesPanel({
                     <FormItem className='flex-1 space-y-0'>
                       <FormControl>
                         <Input
-                          placeholder='Alt text'
+                          placeholder={t('products.altText')}
                           className='h-8 text-xs'
                           autoComplete='off'
                           {...field}
@@ -597,7 +613,9 @@ function VariantImagesPanel({
                   name='isPrimary'
                   render={({ field }) => (
                     <FormItem className='flex items-center gap-1.5 space-y-0'>
-                      <FormLabel className='text-xs'>Primary</FormLabel>
+                      <FormLabel className='text-xs'>
+                        {t('products.primary')}
+                      </FormLabel>
                       <FormControl>
                         <Switch
                           checked={field.value}
@@ -616,7 +634,7 @@ function VariantImagesPanel({
                   disabled={isUploading || !imageFile}
                 >
                   <UploadCloud size={14} className='mr-1' />
-                  {isUploading ? 'Uploading...' : 'Upload'}
+                  {isUploading ? t('products.uploading') : t('products.upload')}
                 </Button>
               </div>
             </form>
@@ -654,7 +672,7 @@ function VariantImagesPanel({
                     <FormItem className='flex-1 space-y-0'>
                       <FormControl>
                         <Input
-                          placeholder='Alt text'
+                          placeholder={t('products.altText')}
                           className='h-8 text-xs'
                           autoComplete='off'
                           {...field}
@@ -668,7 +686,9 @@ function VariantImagesPanel({
                   name='isPrimary'
                   render={({ field }) => (
                     <FormItem className='flex items-center gap-1.5 space-y-0'>
-                      <FormLabel className='text-xs'>Primary</FormLabel>
+                      <FormLabel className='text-xs'>
+                        {t('products.primary')}
+                      </FormLabel>
                       <FormControl>
                         <Switch
                           checked={field.value}
@@ -683,7 +703,7 @@ function VariantImagesPanel({
               <div className='flex justify-end'>
                 <Button type='submit' size='sm' disabled={isAdding}>
                   <Plus size={14} className='mr-1' />
-                  {isAdding ? 'Adding...' : 'Add'}
+                  {isAdding ? t('products.adding') : t('products.add')}
                 </Button>
               </div>
             </form>
@@ -727,8 +747,8 @@ export function ProductsVariantDialog({
     removeVariant(
       { id: currentRow.id, variantId },
       {
-        onSuccess: () => toast.success('Variant removed.'),
-        onError: () => toast.error('Failed to remove variant.'),
+        onSuccess: () => toast.success(t('products.variantRemoved')),
+        onError: () => toast.error(t('products.failedToRemoveVariant')),
         onSettled: () => setRemovingId(null),
       }
     )
@@ -747,9 +767,11 @@ export function ProductsVariantDialog({
     >
       <DialogContent className='sm:max-w-xl'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Manage Variants</DialogTitle>
+          <DialogTitle>{t('products.manageVariants')}</DialogTitle>
           <DialogDescription>
-            {currentRow.name} — add, edit, or remove product variants.
+            {t('products.addEditOrRemoveProductVariants', {
+              name: currentRow.name,
+            })}
           </DialogDescription>
         </DialogHeader>
 
@@ -758,11 +780,13 @@ export function ProductsVariantDialog({
           <div className='space-y-2'>
             {isLoading && (
               <p className='text-sm text-muted-foreground'>
-                Loading variants...
+                {t('products.loadingVariants')}
               </p>
             )}
             {!isLoading && variants.length === 0 && (
-              <p className='text-sm text-muted-foreground'>No variants yet.</p>
+              <p className='text-sm text-muted-foreground'>
+                {t('products.noVariantsYet')}
+              </p>
             )}
             {variants.map((variant) => {
               if (editingId === variant.id) {
@@ -818,13 +842,17 @@ export function ProductsVariantDialog({
                         variant={variant.isActive ? 'default' : 'secondary'}
                         className='px-1.5 py-0 text-xs'
                       >
-                        {variant.isActive ? 'Active' : 'Inactive'}
+                        {variant.isActive
+                          ? t('products.active')
+                          : t('products.inactive')}
                       </Badge>
                     </div>
                     <div className='flex items-center gap-3 text-xs text-muted-foreground'>
                       <span className='font-mono'>{variant.sku}</span>
                       <span>${variant.price.toLocaleString()}</span>
-                      <span>{variant.stock} in stock</span>
+                      <span>
+                        {t('products.inStock', { stock: variant.stock })}
+                      </span>
                     </div>
                   </div>
                   <div className='flex flex-shrink-0 items-center gap-1'>
@@ -863,7 +891,9 @@ export function ProductsVariantDialog({
 
           {/* Add variant form */}
           <div>
-            <p className='mb-3 text-sm font-medium'>Add Variant</p>
+            <p className='mb-3 text-sm font-medium'>
+              {t('products.addVariant')}
+            </p>
             <AddVariantForm
               productId={currentRow.id}
               onAdded={() => setEditingId(null)}

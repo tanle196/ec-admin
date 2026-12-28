@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { ArrowRight, Loader2, MailCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn, getErrorMessage } from '@/lib/utils'
@@ -19,7 +20,8 @@ import { useForgotPassword } from '../../hooks/useForgotPassword'
 
 const formSchema = z.object({
   email: z.email({
-    error: (iss) => (iss.input === '' ? 'Please enter your email.' : undefined),
+    error: (iss) =>
+      iss.input === '' ? t('auth.pleaseEnterYourEmail') : undefined,
   }),
 })
 
@@ -39,10 +41,10 @@ export function ForgotPasswordForm({
     const flow = forgotPassword({ body: { email: data.email } })
 
     toast.promise(flow, {
-      loading: 'Sending email...',
+      loading: t('auth.sendingEmail'),
       success: `Reset link sent to ${data.email}`,
       error: (err) =>
-        getErrorMessage(err, 'Failed to send reset email. Please try again.'),
+        getErrorMessage(err, t('auth.failedToSendResetEmailPlease')),
     })
 
     try {
@@ -58,15 +60,14 @@ export function ForgotPasswordForm({
       <div className='flex flex-col items-center gap-4 py-4 text-center'>
         <MailCheck className='h-12 w-12 text-primary' />
         <p className='text-sm text-muted-foreground'>
-          We've sent a password reset link to your email. Please check your
-          inbox and follow the instructions.
+          {t('auth.weVeSentAPasswordReset')}
         </p>
         <Button
           variant='outline'
           className='mt-2 w-full'
           onClick={() => setEmailSent(false)}
         >
-          Send again
+          {t('auth.sendAgain')}
         </Button>
       </div>
     )
@@ -84,7 +85,7 @@ export function ForgotPasswordForm({
           name='email'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t('auth.email')}</FormLabel>
               <FormControl>
                 <Input placeholder='name@example.com' {...field} />
               </FormControl>
@@ -93,7 +94,7 @@ export function ForgotPasswordForm({
           )}
         />
         <Button className='mt-2' disabled={isPending}>
-          Continue
+          {t('auth.continue')}
           {isPending ? <Loader2 className='animate-spin' /> : <ArrowRight />}
         </Button>
       </form>

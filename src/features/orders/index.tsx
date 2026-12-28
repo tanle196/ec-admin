@@ -1,4 +1,6 @@
+import { t } from 'i18next'
 import { ConfigDrawer } from '@/components/config-drawer'
+import { LanguageSwitch } from '@/components/language-switch'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
@@ -13,6 +15,7 @@ export function Orders() {
     <OrdersProvider>
       <Header fixed>
         <Search className='me-auto' />
+        <LanguageSwitch />
         <ThemeSwitch />
         <ConfigDrawer />
         <ProfileDropdown />
@@ -20,9 +23,11 @@ export function Orders() {
 
       <Main className='flex flex-1 flex-col gap-4 sm:gap-6'>
         <div>
-          <h2 className='text-2xl font-bold tracking-tight'>Orders</h2>
+          <h2 className='text-2xl font-bold tracking-tight'>
+            {t('orders.orders')}
+          </h2>
           <p className='text-muted-foreground'>
-            Manage and track all customer orders.
+            {t('orders.manageAndTrackAllCustomerOrders')}
           </p>
         </div>
         <OrdersTable />

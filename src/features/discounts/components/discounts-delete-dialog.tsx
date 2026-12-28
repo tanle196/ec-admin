@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
@@ -27,10 +28,10 @@ export function DiscountsDeleteDialog({
     if (value.trim().toUpperCase() !== currentRow.code.toUpperCase()) return
     deleteDiscount(currentRow.id, {
       onSuccess: () => {
-        toast.success('Discount deleted successfully.')
+        toast.success(t('discounts.discountDeletedSuccessfully'))
         onOpenChange(false)
       },
-      onError: () => toast.error('Failed to delete discount.'),
+      onError: () => toast.error(t('discounts.failedToDeleteDiscount')),
     })
   }
 
@@ -50,7 +51,7 @@ export function DiscountsDeleteDialog({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete Discount
+          {t('discounts.deleteDiscount')}
         </span>
       }
       desc={
@@ -63,24 +64,24 @@ export function DiscountsDeleteDialog({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete discount{' '}
+            {t('discounts.areYouSureYouWantTo')}{' '}
             <span className='font-mono font-bold'>{currentRow.code}</span>?
             <br />
-            This action cannot be undone.
+            {t('discounts.thisActionCannotBeUndone')}
           </p>
           <Label className='my-2'>
-            Discount code:
+            {t('discounts.discountCode')}
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder='Enter discount code to confirm deletion.'
+              placeholder={t('discounts.enterDiscountCodeToConfirmDeletion')}
               className='font-mono uppercase'
               autoFocus
             />
           </Label>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('discounts.delete')}
       destructive
     />
   )

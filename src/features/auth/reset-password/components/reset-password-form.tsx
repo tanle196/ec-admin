@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate } from '@tanstack/react-router'
+import { t } from 'i18next'
 import { Loader2, ArrowRight } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn, getErrorMessage } from '@/lib/utils'
@@ -19,11 +20,11 @@ import { useResetPassword } from '../../hooks/useResetPassword'
 
 const formSchema = z
   .object({
-    newPassword: z.string().min(8, 'Password must be at least 8 characters.'),
+    newPassword: z.string().min(8, t('auth.passwordMustBeAtLeast8')),
     confirmPassword: z.string(),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: 'Passwords do not match.',
+    message: t('auth.passwordsDoNotMatch'),
     path: ['confirmPassword'],
   })
 
@@ -50,13 +51,10 @@ export function ResetPasswordForm({
     })
 
     toast.promise(flow, {
-      loading: 'Resetting password...',
-      success: 'Password reset successfully!',
+      loading: t('auth.resettingPassword'),
+      success: t('auth.passwordResetSuccessfully'),
       error: (err) =>
-        getErrorMessage(
-          err,
-          'Failed to reset password. The link may be invalid or expired.'
-        ),
+        getErrorMessage(err, t('auth.failedToResetPasswordTheLink')),
     })
 
     try {
@@ -79,7 +77,7 @@ export function ResetPasswordForm({
           name='newPassword'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>New Password</FormLabel>
+              <FormLabel>{t('auth.newPassword')}</FormLabel>
               <FormControl>
                 <Input type='password' placeholder='••••••••' {...field} />
               </FormControl>
@@ -92,7 +90,7 @@ export function ResetPasswordForm({
           name='confirmPassword'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Confirm Password</FormLabel>
+              <FormLabel>{t('auth.confirmPassword')}</FormLabel>
               <FormControl>
                 <Input type='password' placeholder='••••••••' {...field} />
               </FormControl>
@@ -101,7 +99,7 @@ export function ResetPasswordForm({
           )}
         />
         <Button className='mt-2' disabled={isPending}>
-          Reset Password
+          {t('auth.resetPassword')}
           {isPending ? <Loader2 className='animate-spin' /> : <ArrowRight />}
         </Button>
       </form>

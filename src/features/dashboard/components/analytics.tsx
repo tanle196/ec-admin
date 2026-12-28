@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import {
   Card,
   CardContent,
@@ -12,8 +13,10 @@ export function Analytics() {
     <div className='space-y-4'>
       <Card>
         <CardHeader>
-          <CardTitle>Traffic Overview</CardTitle>
-          <CardDescription>Weekly clicks and unique visitors</CardDescription>
+          <CardTitle>{t('dashboard.trafficOverview')}</CardTitle>
+          <CardDescription>
+            {t('dashboard.weeklyClicksAndUniqueVisitors')}
+          </CardDescription>
         </CardHeader>
         <CardContent className='px-6'>
           <AnalyticsChart />
@@ -22,7 +25,9 @@ export function Analytics() {
       <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
         <Card>
           <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-            <CardTitle className='text-sm font-medium'>Total Clicks</CardTitle>
+            <CardTitle className='text-sm font-medium'>
+              {t('dashboard.totalClicks')}
+            </CardTitle>
             <svg
               xmlns='http://www.w3.org/2000/svg'
               viewBox='0 0 24 24'
@@ -39,13 +44,15 @@ export function Analytics() {
           </CardHeader>
           <CardContent>
             <div className='text-2xl font-bold'>1,248</div>
-            <p className='text-xs text-muted-foreground'>+12.4% vs last week</p>
+            <p className='text-xs text-muted-foreground'>
+              {t('dashboard.text124VsLastWeek')}
+            </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
             <CardTitle className='text-sm font-medium'>
-              Unique Visitors
+              {t('dashboard.uniqueVisitors')}
             </CardTitle>
             <svg
               xmlns='http://www.w3.org/2000/svg'
@@ -63,12 +70,16 @@ export function Analytics() {
           </CardHeader>
           <CardContent>
             <div className='text-2xl font-bold'>832</div>
-            <p className='text-xs text-muted-foreground'>+5.8% vs last week</p>
+            <p className='text-xs text-muted-foreground'>
+              {t('dashboard.text58VsLastWeek')}
+            </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-            <CardTitle className='text-sm font-medium'>Bounce Rate</CardTitle>
+            <CardTitle className='text-sm font-medium'>
+              {t('dashboard.bounceRate')}
+            </CardTitle>
             <svg
               xmlns='http://www.w3.org/2000/svg'
               viewBox='0 0 24 24'
@@ -84,12 +95,16 @@ export function Analytics() {
           </CardHeader>
           <CardContent>
             <div className='text-2xl font-bold'>42%</div>
-            <p className='text-xs text-muted-foreground'>-3.2% vs last week</p>
+            <p className='text-xs text-muted-foreground'>
+              {t('dashboard.text32VsLastWeek')}
+            </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
-            <CardTitle className='text-sm font-medium'>Avg. Session</CardTitle>
+            <CardTitle className='text-sm font-medium'>
+              {t('dashboard.avgSession')}
+            </CardTitle>
             <svg
               xmlns='http://www.w3.org/2000/svg'
               viewBox='0 0 24 24'
@@ -106,15 +121,19 @@ export function Analytics() {
           </CardHeader>
           <CardContent>
             <div className='text-2xl font-bold'>3m 24s</div>
-            <p className='text-xs text-muted-foreground'>+18s vs last week</p>
+            <p className='text-xs text-muted-foreground'>
+              {t('dashboard.text18sVsLastWeek')}
+            </p>
           </CardContent>
         </Card>
       </div>
       <div className='grid grid-cols-1 gap-4 lg:grid-cols-7'>
         <Card className='col-span-1 lg:col-span-4'>
           <CardHeader>
-            <CardTitle>Referrers</CardTitle>
-            <CardDescription>Top sources driving traffic</CardDescription>
+            <CardTitle>{t('dashboard.referrers')}</CardTitle>
+            <CardDescription>
+              {t('dashboard.topSourcesDrivingTraffic')}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <SimpleBarList
@@ -131,8 +150,10 @@ export function Analytics() {
         </Card>
         <Card className='col-span-1 lg:col-span-3'>
           <CardHeader>
-            <CardTitle>Devices</CardTitle>
-            <CardDescription>How users access your app</CardDescription>
+            <CardTitle>{t('dashboard.devices')}</CardTitle>
+            <CardDescription>
+              {t('dashboard.howUsersAccessYourApp')}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <SimpleBarList

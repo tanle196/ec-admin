@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { CaretSortIcon, CheckIcon } from '@radix-ui/react-icons'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -30,15 +31,15 @@ import {
 import { DatePicker } from '@/components/date-picker'
 
 const languages = [
-  { label: 'English', value: 'en' },
-  { label: 'French', value: 'fr' },
-  { label: 'German', value: 'de' },
-  { label: 'Spanish', value: 'es' },
-  { label: 'Portuguese', value: 'pt' },
-  { label: 'Russian', value: 'ru' },
-  { label: 'Japanese', value: 'ja' },
-  { label: 'Korean', value: 'ko' },
-  { label: 'Chinese', value: 'zh' },
+  { label: t('settings.english'), value: 'en' },
+  { label: t('settings.french'), value: 'fr' },
+  { label: t('settings.german'), value: 'de' },
+  { label: t('settings.spanish'), value: 'es' },
+  { label: t('settings.portuguese'), value: 'pt' },
+  { label: t('settings.russian'), value: 'ru' },
+  { label: t('settings.japanese'), value: 'ja' },
+  { label: t('settings.korean'), value: 'ko' },
+  { label: t('settings.chinese'), value: 'zh' },
 ] as const
 
 const accountFormSchema = z.object({
@@ -55,7 +56,7 @@ export function AccountForm() {
   })
 
   function onSubmit(_data: AccountFormValues) {
-    toast.success('Account settings saved.')
+    toast.success(t('settings.accountSettingsSaved'))
   }
 
   return (
@@ -66,10 +67,10 @@ export function AccountForm() {
           name='dob'
           render={({ field }) => (
             <FormItem className='flex flex-col'>
-              <FormLabel>Date of birth</FormLabel>
+              <FormLabel>{t('settings.dateOfBirth')}</FormLabel>
               <DatePicker selected={field.value} onSelect={field.onChange} />
               <FormDescription>
-                Your date of birth is used to calculate your age.
+                {t('settings.yourDateOfBirthIsUsed')}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -80,7 +81,7 @@ export function AccountForm() {
           name='language'
           render={({ field }) => (
             <FormItem className='flex flex-col'>
-              <FormLabel>Language</FormLabel>
+              <FormLabel>{t('settings.language')}</FormLabel>
               <Popover>
                 <PopoverTrigger asChild>
                   <FormControl>
@@ -96,15 +97,15 @@ export function AccountForm() {
                         ? languages.find(
                             (language) => language.value === field.value
                           )?.label
-                        : 'Select language'}
+                        : t('settings.selectLanguage')}
                       <CaretSortIcon className='ms-2 h-4 w-4 shrink-0 opacity-50' />
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
                 <PopoverContent className='w-50 p-0'>
                   <Command>
-                    <CommandInput placeholder='Search language...' />
-                    <CommandEmpty>No language found.</CommandEmpty>
+                    <CommandInput placeholder={t('settings.searchLanguage')} />
+                    <CommandEmpty>{t('settings.noLanguageFound')}</CommandEmpty>
                     <CommandGroup>
                       <CommandList>
                         {languages.map((language) => (
@@ -132,13 +133,13 @@ export function AccountForm() {
                 </PopoverContent>
               </Popover>
               <FormDescription>
-                This is the language that will be used in the dashboard.
+                {t('settings.thisIsTheLanguageThatWill')}
               </FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type='submit'>Update account</Button>
+        <Button type='submit'>{t('settings.updateAccount')}</Button>
       </form>
     </Form>
   )

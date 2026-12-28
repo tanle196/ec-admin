@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import {
   Card,
   CardContent,
@@ -8,6 +9,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ConfigDrawer } from '@/components/config-drawer'
+import { LanguageSwitch } from '@/components/language-switch'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { TopNav } from '@/components/layout/top-nav'
@@ -37,12 +39,13 @@ function StatValue({
 
 function StatChange({ change }: { change: number | null }) {
   if (change === null)
-    return <p className='text-xs text-muted-foreground'>All time</p>
+    return (
+      <p className='text-xs text-muted-foreground'>{t('dashboard.allTime')}</p>
+    )
   const sign = change >= 0 ? '+' : ''
   return (
     <p className='text-xs text-muted-foreground'>
-      {sign}
-      {change.toFixed(1)}% from last month
+      {t('dashboard.fromLastMonth', { sign, toFixed: change.toFixed(1) })}
     </p>
   )
 }
@@ -64,6 +67,7 @@ export function Dashboard() {
       <Header>
         <TopNav links={topNav} className='me-auto' />
         <Search />
+        <LanguageSwitch />
         <ThemeSwitch />
         <ConfigDrawer />
         <ProfileDropdown />
@@ -71,7 +75,9 @@ export function Dashboard() {
 
       <Main>
         <div className='mb-2 flex items-center justify-between space-y-2'>
-          <h1 className='text-2xl font-bold tracking-tight'>Dashboard</h1>
+          <h1 className='text-2xl font-bold tracking-tight'>
+            {t('dashboard.dashboard')}
+          </h1>
         </div>
         <Tabs
           orientation='vertical'
@@ -80,13 +86,17 @@ export function Dashboard() {
         >
           <div className='w-full overflow-x-auto pb-2'>
             <TabsList>
-              <TabsTrigger value='overview'>Overview</TabsTrigger>
-              <TabsTrigger value='analytics'>Analytics</TabsTrigger>
+              <TabsTrigger value='overview'>
+                {t('dashboard.overview')}
+              </TabsTrigger>
+              <TabsTrigger value='analytics'>
+                {t('dashboard.analytics')}
+              </TabsTrigger>
               <TabsTrigger value='reports' disabled>
-                Reports
+                {t('dashboard.reports')}
               </TabsTrigger>
               <TabsTrigger value='notifications' disabled>
-                Notifications
+                {t('dashboard.notifications')}
               </TabsTrigger>
             </TabsList>
           </div>
@@ -97,7 +107,7 @@ export function Dashboard() {
               <Card>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                   <CardTitle className='text-sm font-medium'>
-                    Total Revenue
+                    {t('dashboard.totalRevenue')}
                   </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -124,7 +134,7 @@ export function Dashboard() {
               <Card>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                   <CardTitle className='text-sm font-medium'>
-                    Total Orders
+                    {t('dashboard.totalOrders')}
                   </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -146,7 +156,7 @@ export function Dashboard() {
                     isLoading={isLoading}
                   />
                   <p className='text-xs text-muted-foreground'>
-                    All time orders
+                    {t('dashboard.allTimeOrders')}
                   </p>
                 </CardContent>
               </Card>
@@ -154,7 +164,7 @@ export function Dashboard() {
               <Card>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                   <CardTitle className='text-sm font-medium'>
-                    Pending Orders
+                    {t('dashboard.pendingOrders')}
                   </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -175,7 +185,7 @@ export function Dashboard() {
                     isLoading={isLoading}
                   />
                   <p className='text-xs text-muted-foreground'>
-                    Awaiting confirmation
+                    {t('dashboard.awaitingConfirmation')}
                   </p>
                 </CardContent>
               </Card>
@@ -183,7 +193,7 @@ export function Dashboard() {
               <Card>
                 <CardHeader className='flex flex-row items-center justify-between space-y-0 pb-2'>
                   <CardTitle className='text-sm font-medium'>
-                    Total Users
+                    {t('dashboard.totalUsers')}
                   </CardTitle>
                   <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -206,7 +216,7 @@ export function Dashboard() {
                     isLoading={isLoading}
                   />
                   <p className='text-xs text-muted-foreground'>
-                    Registered accounts
+                    {t('dashboard.registeredAccounts')}
                   </p>
                 </CardContent>
               </Card>
@@ -216,10 +226,11 @@ export function Dashboard() {
             <div className='grid grid-cols-1 gap-4 lg:grid-cols-7'>
               <Card className='col-span-1 lg:col-span-4'>
                 <CardHeader>
-                  <CardTitle>Revenue Overview</CardTitle>
+                  <CardTitle>{t('dashboard.revenueOverview')}</CardTitle>
                   <CardDescription>
-                    Monthly revenue from delivered orders (
-                    {new Date().getFullYear()})
+                    {t('dashboard.monthlyRevenueFromDeliveredOrders', {
+                      getFullYear: new Date().getFullYear(),
+                    })}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className='ps-2'>
@@ -233,9 +244,9 @@ export function Dashboard() {
 
               <Card className='col-span-1 lg:col-span-3'>
                 <CardHeader>
-                  <CardTitle>Recent Orders</CardTitle>
+                  <CardTitle>{t('dashboard.recentOrders')}</CardTitle>
                   <CardDescription>
-                    Latest 5 orders across all statuses.
+                    {t('dashboard.latest5OrdersAcrossAllStatuses')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -256,25 +267,25 @@ export function Dashboard() {
 
 const topNav = [
   {
-    title: 'Overview',
+    title: t('dashboard.overview'),
     href: 'dashboard/overview',
     isActive: true,
     disabled: false,
   },
   {
-    title: 'Customers',
+    title: t('dashboard.customers'),
     href: 'dashboard/customers',
     isActive: false,
     disabled: true,
   },
   {
-    title: 'Products',
+    title: t('dashboard.products'),
     href: 'dashboard/products',
     isActive: false,
     disabled: true,
   },
   {
-    title: 'Settings',
+    title: t('dashboard.settings'),
     href: 'dashboard/settings',
     isActive: false,
     disabled: true,

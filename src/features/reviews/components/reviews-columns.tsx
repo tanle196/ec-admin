@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { type Review } from '../data/schema'
@@ -10,7 +11,7 @@ export const reviewsColumns: ColumnDef<Review>[] = [
   {
     accessorKey: 'user_id',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='User ID' />
+      <DataTableColumnHeader column={column} title={t('reviews.userId')} />
     ),
     cell: ({ row }) => (
       <span className='font-mono text-xs text-muted-foreground'>
@@ -21,7 +22,7 @@ export const reviewsColumns: ColumnDef<Review>[] = [
   {
     accessorKey: 'product_id',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Product ID' />
+      <DataTableColumnHeader column={column} title={t('reviews.productId')} />
     ),
     cell: ({ row }) => (
       <span className='font-mono text-xs text-muted-foreground'>
@@ -32,7 +33,7 @@ export const reviewsColumns: ColumnDef<Review>[] = [
   {
     accessorKey: 'rating',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Rating' />
+      <DataTableColumnHeader column={column} title={t('reviews.rating')} />
     ),
     cell: ({ row }) => <StarRating rating={row.getValue('rating')} />,
     meta: { className: 'w-36' },
@@ -40,7 +41,7 @@ export const reviewsColumns: ColumnDef<Review>[] = [
   {
     accessorKey: 'title',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Title' />
+      <DataTableColumnHeader column={column} title={t('reviews.title')} />
     ),
     cell: ({ row }) => {
       const title = row.getValue('title')
@@ -51,13 +52,13 @@ export const reviewsColumns: ColumnDef<Review>[] = [
   {
     accessorKey: 'isApproved',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Approved' />
+      <DataTableColumnHeader column={column} title={t('reviews.approved')} />
     ),
     cell: ({ row }) => {
       const approved = row.getValue('isApproved') as boolean
       return (
         <Badge variant={approved ? 'default' : 'secondary'}>
-          {approved ? 'Approved' : 'Pending'}
+          {approved ? t('reviews.approved') : t('reviews.pending')}
         </Badge>
       )
     },
@@ -66,13 +67,13 @@ export const reviewsColumns: ColumnDef<Review>[] = [
   {
     accessorKey: 'isVerified',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Verified' />
+      <DataTableColumnHeader column={column} title={t('reviews.verified')} />
     ),
     cell: ({ row }) => {
       const verified = row.getValue('isVerified') as boolean
       return (
         <Badge variant={verified ? 'outline' : 'secondary'}>
-          {verified ? 'Verified' : 'Unverified'}
+          {verified ? t('reviews.verified') : t('reviews.unverified')}
         </Badge>
       )
     },
@@ -81,7 +82,7 @@ export const reviewsColumns: ColumnDef<Review>[] = [
   {
     accessorKey: 'createdAt',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Created At' />
+      <DataTableColumnHeader column={column} title={t('reviews.createdAt')} />
     ),
     cell: ({ row }) => {
       const date = row.getValue('createdAt') as Date

@@ -1,11 +1,13 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { ClerkProvider } from '@clerk/react'
+import { t } from 'i18next'
 import { ExternalLink, Key } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Separator } from '@/components/ui/separator'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { ConfigDrawer } from '@/components/config-drawer'
+import { LanguageSwitch } from '@/components/language-switch'
 import { AuthenticatedLayout } from '@/components/layout/authenticated-layout'
 import { Main } from '@/components/layout/main'
 import { ThemeSwitch } from '@/components/theme-switch'
@@ -44,6 +46,7 @@ function MissingClerkPubKey() {
       <div className='bg-backgroundh-16 flex justify-between p-4'>
         <SidebarTrigger variant='outline' className='scale-125 sm:scale-100' />
         <div className='space-x-4'>
+          <LanguageSwitch />
           <ThemeSwitch />
           <ConfigDrawer />
         </div>
@@ -52,53 +55,56 @@ function MissingClerkPubKey() {
         <div className='max-w-2xl'>
           <Alert>
             <Key className='size-4' />
-            <AlertTitle>No Publishable Key Found!</AlertTitle>
+            <AlertTitle>{t('routes.noPublishableKeyFound')}</AlertTitle>
             <AlertDescription>
               <p className='text-balance'>
-                You need to generate a publishable key from Clerk and put it
-                inside the <code className={codeBlock}>.env</code> file.
+                {t('routes.youNeedToGenerateAPublishable')}{' '}
+                <code className={codeBlock}>.env</code> file.
               </p>
             </AlertDescription>
           </Alert>
 
-          <h1 className='mt-4 text-2xl font-bold'>Set your Clerk API key</h1>
+          <h1 className='mt-4 text-2xl font-bold'>
+            {t('routes.setYourClerkApiKey')}
+          </h1>
           <div className='mt-4 flex flex-col gap-y-4 text-foreground/75'>
             <ol className='list-inside list-decimal space-y-1.5'>
               <li>
-                In the{' '}
+                {t('routes.inThe')}{' '}
                 <a
                   href='https://go.clerk.com/GttUAaK'
                   target='_blank'
                   className='underline decoration-dashed underline-offset-4 hover:decoration-solid'
                 >
-                  Clerk
+                  {t('routes.clerk')}
                   <sup>
                     <ExternalLink className='inline-block size-4' />
                   </sup>
                 </a>{' '}
-                Dashboard, navigate to the API keys page.
+                {t('routes.dashboardNavigateToTheApiKeys')}
               </li>
               <li>
-                In the <strong>Quick Copy</strong> section, copy your Clerk
-                Publishable Key.
+                {t('routes.inThe')} <strong>{t('routes.quickCopy')}</strong>{' '}
+                {t('routes.sectionCopyYourClerkPublishableKey')}
               </li>
               <li>
-                Rename <code className={codeBlock}>.env.example</code> to{' '}
+                {t('routes.rename')}{' '}
+                <code className={codeBlock}>.env.example</code> to{' '}
                 <code className={codeBlock}>.env</code>
               </li>
               <li>
-                Paste your key into your <code className={codeBlock}>.env</code>{' '}
-                file.
+                {t('routes.pasteYourKeyIntoYour')}{' '}
+                <code className={codeBlock}>.env</code> file.
               </li>
             </ol>
-            <p>The final result should resemble the following:</p>
+            <p>{t('routes.theFinalResultShouldResembleThe')}</p>
 
             <div className='@container space-y-2 rounded-md bg-slate-800 px-3 py-3 text-sm text-slate-200'>
               <span className='ps-1'>.env</span>
               <pre className='overflow-auto overscroll-x-contain rounded bg-slate-950 px-2 py-1 text-xs'>
                 <code>
                   <span className='before:text-slate-400 md:before:pe-2 md:before:content-["1."]'>
-                    VITE_CLERK_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+                    {t('routes.viteClerkPublishableKeyYourPublishable')}
                   </span>
                 </code>
               </pre>
@@ -108,23 +114,21 @@ function MissingClerkPubKey() {
           <Separator className='my-4 w-full' />
 
           <Alert>
-            <AlertTitle>Clerk Integration is Optional</AlertTitle>
+            <AlertTitle>{t('routes.clerkIntegrationIsOptional')}</AlertTitle>
             <AlertDescription>
               <p className='text-balance'>
-                The Clerk integration lives entirely inside{' '}
-                <code className={codeBlock}>src/routes/clerk</code>. If you plan
-                to use Clerk as your auth service, you might want to place{' '}
-                <code className={codeBlock}>ClerkProvider</code> at the root
-                route.
+                {t('routes.theClerkIntegrationLivesEntirelyInside')}{' '}
+                <code className={codeBlock}>src/routes/clerk</code>
+                {t('routes.ifYouPlanToUseClerk')}{' '}
+                <code className={codeBlock}>ClerkProvider</code>{' '}
+                {t('routes.atTheRootRoute')}
               </p>
               <p>
-                However, if you don't plan to use Clerk, you can safely remove
-                this directory and related dependency_{' '}
+                {t('routes.howeverIfYouDonTPlan')}{' '}
                 <code className={codeBlock}>@clerk/react</code>.
               </p>
               <p className='mt-2 text-sm'>
-                This setup is modular by design and won't affect the rest of the
-                application.
+                {t('routes.thisSetupIsModularByDesign')}
               </p>
             </AlertDescription>
           </Alert>

@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { ImageIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
@@ -22,10 +23,10 @@ const statusConfig: Record<
     variant: 'default' | 'secondary' | 'outline' | 'destructive'
   }
 > = {
-  active: { label: 'Active', variant: 'default' },
-  scheduled: { label: 'Scheduled', variant: 'outline' },
-  expired: { label: 'Expired', variant: 'destructive' },
-  inactive: { label: 'Inactive', variant: 'secondary' },
+  active: { label: t('banners.active'), variant: 'default' },
+  scheduled: { label: t('banners.scheduled'), variant: 'outline' },
+  expired: { label: t('banners.expired'), variant: 'destructive' },
+  inactive: { label: t('banners.inactive'), variant: 'secondary' },
 }
 
 const formatDate = (v: unknown) => {
@@ -57,7 +58,7 @@ export const bannersColumns: ColumnDef<Banner>[] = [
   {
     accessorKey: 'title',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Title' />
+      <DataTableColumnHeader column={column} title={t('banners.title')} />
     ),
     cell: ({ row }) => {
       const subtitle = asString(row.original.subtitle)
@@ -79,7 +80,7 @@ export const bannersColumns: ColumnDef<Banner>[] = [
   {
     accessorKey: 'position',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Position' />
+      <DataTableColumnHeader column={column} title={t('banners.position')} />
     ),
     cell: ({ row }) => (
       <Badge variant='outline'>{positionLabel(row.original.position)}</Badge>
@@ -89,7 +90,7 @@ export const bannersColumns: ColumnDef<Banner>[] = [
   {
     accessorKey: 'linkType',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Link' />
+      <DataTableColumnHeader column={column} title={t('banners.link')} />
     ),
     cell: ({ row }) => {
       const value = asString(row.original.linkValue)
@@ -111,7 +112,7 @@ export const bannersColumns: ColumnDef<Banner>[] = [
   {
     accessorKey: 'sortOrder',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Order' />
+      <DataTableColumnHeader column={column} title={t('banners.order')} />
     ),
     cell: ({ row }) => (
       <span className='text-sm tabular-nums'>{row.original.sortOrder}</span>
@@ -134,11 +135,15 @@ export const bannersColumns: ColumnDef<Banner>[] = [
       const start = formatDate(row.original.startsAt)
       const end = formatDate(row.original.endsAt)
       if (!start && !end)
-        return <span className='text-sm text-muted-foreground'>Always</span>
+        return (
+          <span className='text-sm text-muted-foreground'>
+            {t('banners.always')}
+          </span>
+        )
       return (
         <div className='flex flex-col text-xs text-muted-foreground'>
-          <span>From: {start ?? '—'}</span>
-          <span>To: {end ?? '—'}</span>
+          <span>{t('banners.from', { start: start ?? '—' })}</span>
+          <span>{t('banners.to', { end: end ?? '—' })}</span>
         </div>
       )
     },
@@ -147,7 +152,7 @@ export const bannersColumns: ColumnDef<Banner>[] = [
   {
     accessorKey: 'clickCount',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Clicks' />
+      <DataTableColumnHeader column={column} title={t('banners.clicks')} />
     ),
     cell: ({ row }) => (
       <span className='text-sm tabular-nums'>

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { showSubmittedData } from '@/lib/show-submitted-data'
 import { Button } from '@/components/ui/button'
 import {
@@ -26,11 +27,11 @@ const formSchema = z.object({
   file: z
     .instanceof(FileList)
     .refine((files) => files.length > 0, {
-      message: 'Please upload a file.',
+      message: t('tasks.pleaseUploadAFile'),
     })
     .refine(
       (files) => ['text/csv'].includes(files?.[0]?.type),
-      'Please upload csv format.'
+      t('tasks.pleaseUploadCsvFormat')
     ),
 })
 
@@ -74,9 +75,9 @@ export function TasksImportDialog({
     >
       <DialogContent className='gap-2 sm:max-w-sm'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Import Tasks</DialogTitle>
+          <DialogTitle>{t('tasks.importTasks')}</DialogTitle>
           <DialogDescription>
-            Import tasks quickly from a CSV file.
+            {t('tasks.importTasksQuicklyFromACsv')}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -86,7 +87,7 @@ export function TasksImportDialog({
               name='file'
               render={() => (
                 <FormItem className='my-2'>
-                  <FormLabel>File</FormLabel>
+                  <FormLabel>{t('tasks.file')}</FormLabel>
                   <FormControl>
                     <Input
                       type='file'
@@ -103,10 +104,10 @@ export function TasksImportDialog({
         </Form>
         <DialogFooter className='gap-2'>
           <DialogClose asChild>
-            <Button variant='outline'>Close</Button>
+            <Button variant='outline'>{t('tasks.close')}</Button>
           </DialogClose>
           <Button type='submit' form='task-import-form'>
-            Import
+            {t('tasks.import')}
           </Button>
         </DialogFooter>
       </DialogContent>

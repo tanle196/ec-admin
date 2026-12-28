@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { showSubmittedData } from '@/lib/show-submitted-data'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -17,33 +18,33 @@ import {
 const items = [
   {
     id: 'recents',
-    label: 'Recents',
+    label: t('settings.recents'),
   },
   {
     id: 'home',
-    label: 'Home',
+    label: t('settings.home'),
   },
   {
     id: 'applications',
-    label: 'Applications',
+    label: t('settings.applications'),
   },
   {
     id: 'desktop',
-    label: 'Desktop',
+    label: t('settings.desktop'),
   },
   {
     id: 'downloads',
-    label: 'Downloads',
+    label: t('settings.downloads'),
   },
   {
     id: 'documents',
-    label: 'Documents',
+    label: t('settings.documents'),
   },
 ] as const
 
 const displayFormSchema = z.object({
   items: z.array(z.string()).refine((value) => value.some((item) => item), {
-    message: 'You have to select at least one item.',
+    message: t('settings.youHaveToSelectAtLeast'),
   }),
 })
 
@@ -72,9 +73,11 @@ export function DisplayForm() {
           render={() => (
             <FormItem>
               <div className='mb-4'>
-                <FormLabel className='text-base'>Sidebar</FormLabel>
+                <FormLabel className='text-base'>
+                  {t('settings.sidebar')}
+                </FormLabel>
                 <FormDescription>
-                  Select the items you want to display in the sidebar.
+                  {t('settings.selectTheItemsYouWantTo')}
                 </FormDescription>
               </div>
               {items.map((item) => (
@@ -114,7 +117,7 @@ export function DisplayForm() {
             </FormItem>
           )}
         />
-        <Button type='submit'>Update display</Button>
+        <Button type='submit'>{t('settings.updateDisplay')}</Button>
       </form>
     </Form>
   )

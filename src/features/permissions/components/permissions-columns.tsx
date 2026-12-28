@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { Lock } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
@@ -24,7 +25,7 @@ export const permissionsColumns: ColumnDef<Permission>[] = [
   {
     accessorKey: 'module',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Module' />
+      <DataTableColumnHeader column={column} title={t('permissions.module')} />
     ),
     cell: ({ row }) => (
       <span className='font-mono text-sm font-medium'>
@@ -36,7 +37,7 @@ export const permissionsColumns: ColumnDef<Permission>[] = [
   {
     accessorKey: 'action',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Action' />
+      <DataTableColumnHeader column={column} title={t('permissions.action')} />
     ),
     cell: ({ row }) => {
       const action = row.getValue('action') as string
@@ -55,7 +56,10 @@ export const permissionsColumns: ColumnDef<Permission>[] = [
   {
     accessorKey: 'description',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Description' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('permissions.description')}
+      />
     ),
     cell: ({ row }) => {
       const description = row.getValue('description') as string | undefined
@@ -74,10 +78,12 @@ export const permissionsColumns: ColumnDef<Permission>[] = [
       return isSystem ? (
         <div className='flex items-center gap-1 text-muted-foreground'>
           <Lock size={12} />
-          <span className='text-xs'>System</span>
+          <span className='text-xs'>{t('permissions.system')}</span>
         </div>
       ) : (
-        <span className='text-xs text-muted-foreground'>Custom</span>
+        <span className='text-xs text-muted-foreground'>
+          {t('permissions.custom')}
+        </span>
       )
     },
     enableSorting: false,
@@ -85,7 +91,10 @@ export const permissionsColumns: ColumnDef<Permission>[] = [
   {
     accessorKey: 'createdAt',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Created At' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('permissions.createdAt')}
+      />
     ),
     cell: ({ row }) => {
       const date = row.getValue('createdAt') as Date

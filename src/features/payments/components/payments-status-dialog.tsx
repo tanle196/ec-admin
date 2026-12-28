@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -45,11 +46,11 @@ const formSchema = z.object({
 type StatusForm = z.infer<typeof formSchema>
 
 const statusLabel: Record<PaymentStatus, string> = {
-  pending: 'Pending',
-  completed: 'Completed',
-  failed: 'Failed',
-  partially_refunded: 'Partially Refunded',
-  refunded: 'Refunded',
+  pending: t('payments.pending'),
+  completed: t('payments.completed'),
+  failed: t('payments.failed'),
+  partially_refunded: t('payments.partiallyRefunded'),
+  refunded: t('payments.refunded'),
 }
 
 type PaymentsStatusDialogProps = {
@@ -85,10 +86,10 @@ export function PaymentsStatusDialog({
       },
       {
         onSuccess: () => {
-          toast.success('Payment status updated successfully.')
+          toast.success(t('payments.paymentStatusUpdatedSuccessfully'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to update payment status.'),
+        onError: () => toast.error(t('payments.failedToUpdatePaymentStatus')),
       }
     )
   }
@@ -103,9 +104,9 @@ export function PaymentsStatusDialog({
     >
       <DialogContent className='sm:max-w-sm'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Update Payment Status</DialogTitle>
+          <DialogTitle>{t('payments.updatePaymentStatus')}</DialogTitle>
           <DialogDescription>
-            Payment ID:{' '}
+            {t('payments.paymentId2')}{' '}
             <span className='font-mono text-xs'>{currentRow.id}</span>
           </DialogDescription>
         </DialogHeader>
@@ -120,11 +121,11 @@ export function PaymentsStatusDialog({
               name='status'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Status</FormLabel>
+                  <FormLabel>{t('payments.status')}</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder='Select status' />
+                        <SelectValue placeholder={t('payments.selectStatus')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -145,11 +146,16 @@ export function PaymentsStatusDialog({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>
-                    Transaction ID{' '}
-                    <span className='text-muted-foreground'>(optional)</span>
+                    {t('payments.transactionId')}{' '}
+                    <span className='text-muted-foreground'>
+                      {t('payments.optional')}
+                    </span>
                   </FormLabel>
                   <FormControl>
-                    <Input placeholder='Enter transaction ID' {...field} />
+                    <Input
+                      placeholder={t('payments.enterTransactionId')}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -159,7 +165,7 @@ export function PaymentsStatusDialog({
         </Form>
         <DialogFooter>
           <Button type='submit' form='payment-status-form' disabled={isPending}>
-            {isPending ? 'Saving...' : 'Save changes'}
+            {isPending ? t('payments.saving') : t('payments.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

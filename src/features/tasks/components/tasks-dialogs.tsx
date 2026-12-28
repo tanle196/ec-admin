@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import { showSubmittedData } from '@/lib/show-submitted-data'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { TasksImportDialog } from './tasks-import-dialog'
@@ -58,12 +59,12 @@ export function TasksDialogs() {
             title={`Delete this task: ${currentRow.id} ?`}
             desc={
               <>
-                You are about to delete a task with the ID{' '}
+                {t('tasks.youAreAboutToDeleteA')}{' '}
                 <strong>{currentRow.id}</strong>. <br />
-                This action cannot be undone.
+                {t('tasks.thisActionCannotBeUndone')}
               </>
             }
-            confirmText='Delete'
+            confirmText={t('tasks.delete')}
           />
         </>
       )}

@@ -5,6 +5,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { cn } from '@/lib/utils'
 import {
   Table,
@@ -31,14 +32,19 @@ export function RefundRequestsTable() {
     getCoreRowModel: getCoreRowModel(),
   })
 
-  if (isLoading) return <TableLoading label='refund requests' />
-  if (isError) return <TableError label='refund requests' error={error} />
+  if (isLoading)
+    return <TableLoading label={t('refundRequests.refundRequests')} />
+  if (isError)
+    return (
+      <TableError label={t('refundRequests.refundRequests')} error={error} />
+    )
 
   return (
     <div className='space-y-2'>
       {data && (
         <p className='text-sm text-muted-foreground'>
-          {data.total} refund request{data.total !== 1 ? 's' : ''} total
+          {data.total} {t('refundRequests.refundRequest')}
+          {data.total !== 1 ? 's' : ''} total
         </p>
       )}
       <div className='overflow-hidden rounded-md border'>
@@ -98,7 +104,7 @@ export function RefundRequestsTable() {
                   colSpan={columns.length}
                   className='h-24 text-center'
                 >
-                  No refund requests found.
+                  {t('refundRequests.noRefundRequestsFound')}
                 </TableCell>
               </TableRow>
             )}

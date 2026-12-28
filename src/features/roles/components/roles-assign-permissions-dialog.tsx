@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -26,13 +27,13 @@ type Props = {
 }
 
 const ACTION_LABEL: Record<string, string> = {
-  create: 'Create',
-  read: 'Read',
-  update: 'Update',
-  delete: 'Delete',
-  cancel: 'Cancel',
-  publish: 'Publish',
-  'assign.role': 'Assign Role',
+  create: t('roles.create'),
+  read: t('roles.read'),
+  update: t('roles.update'),
+  delete: t('roles.delete'),
+  cancel: t('roles.cancel'),
+  publish: t('roles.publish'),
+  'assign.role': t('roles.assignRole'),
 }
 
 export function RolesAssignPermissionsDialog({
@@ -95,10 +96,10 @@ export function RolesAssignPermissionsDialog({
       { id: currentRow.id, permissionIds: [...selectedIds] },
       {
         onSuccess: () => {
-          toast.success('Permissions assigned successfully.')
+          toast.success(t('roles.permissionsAssignedSuccessfully'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to assign permissions.'),
+        onError: () => toast.error(t('roles.failedToAssignPermissions')),
       }
     )
   }
@@ -107,9 +108,9 @@ export function RolesAssignPermissionsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='flex max-h-[90vh] flex-col gap-0 p-0 sm:max-w-3xl'>
         <DialogHeader className='px-6 pt-6 pb-4'>
-          <DialogTitle>Assign Permissions</DialogTitle>
+          <DialogTitle>{t('roles.assignPermissions')}</DialogTitle>
           <DialogDescription>
-            Select permissions for role{' '}
+            {t('roles.selectPermissionsForRole')}{' '}
             <span className='font-semibold text-foreground'>
               {currentRow.name}
             </span>
@@ -121,7 +122,7 @@ export function RolesAssignPermissionsDialog({
 
         {isLoading ? (
           <div className='flex h-48 items-center justify-center text-muted-foreground'>
-            Loading permissions...
+            {t('roles.loadingPermissions')}
           </div>
         ) : (
           <ScrollArea className='flex-1 overflow-y-auto'>
@@ -206,10 +207,10 @@ export function RolesAssignPermissionsDialog({
             onClick={() => onOpenChange(false)}
             disabled={isPending}
           >
-            Cancel
+            {t('roles.cancel')}
           </Button>
           <Button onClick={onSubmit} disabled={isPending || isLoading}>
-            {isPending ? 'Saving...' : 'Save'}
+            {isPending ? t('roles.saving') : t('roles.save')}
           </Button>
         </DialogFooter>
       </DialogContent>

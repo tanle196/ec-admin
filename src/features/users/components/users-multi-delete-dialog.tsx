@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { type Table } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -41,13 +42,13 @@ export function UsersMultiDeleteDialog<TData>({
     toast.promise(
       Promise.all(selectedUsers.map((user) => deleteUser(user.id))),
       {
-        loading: 'Deleting users...',
+        loading: t('users.deletingUsers'),
         success: () => {
           setValue('')
           table.resetRowSelection()
           return `Deleted ${selectedUsers.length} ${selectedUsers.length > 1 ? 'users' : 'user'}`
         },
-        error: 'Error deleting users',
+        error: t('users.errorDeletingUsers'),
       }
     )
   }
@@ -65,7 +66,7 @@ export function UsersMultiDeleteDialog<TData>({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete {selectedRows.length}{' '}
+          {t('users.delete')} {selectedRows.length}{' '}
           {selectedRows.length > 1 ? 'users' : 'user'}
         </span>
       }
@@ -79,12 +80,14 @@ export function UsersMultiDeleteDialog<TData>({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete the selected users? <br />
-            This action cannot be undone.
+            {t('users.areYouSureYouWantTo2')} <br />
+            {t('users.thisActionCannotBeUndone')}
           </p>
 
           <Label className='my-4 flex flex-col items-start gap-1.5'>
-            <span className=''>Confirm by typing "{CONFIRM_WORD}":</span>
+            <span className=''>
+              {t('users.confirmByTyping', { CONFIRM_WORD })}
+            </span>
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
@@ -94,14 +97,14 @@ export function UsersMultiDeleteDialog<TData>({
           </Label>
 
           <Alert variant='destructive'>
-            <AlertTitle>Warning!</AlertTitle>
+            <AlertTitle>{t('users.warning')}</AlertTitle>
             <AlertDescription>
-              Please be careful, this operation can not be rolled back.
+              {t('users.pleaseBeCarefulThisOperationCan')}
             </AlertDescription>
           </Alert>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('users.delete')}
       destructive
     />
   )

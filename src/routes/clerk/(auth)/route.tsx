@@ -1,4 +1,5 @@
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
+import { t } from 'i18next'
 import { ClerkFullLogo } from '@/assets/clerk-full-logo'
 import { Logo } from '@/assets/logo'
 import { LearnMore } from '@/components/learn-more'
@@ -18,7 +19,7 @@ function ClerkAuthLayout() {
           className='relative z-20 flex items-center text-lg font-medium'
         >
           <Logo className='me-2' />
-          Shadcn Admin
+          {t('routes.shadcnAdmin')}
         </Link>
 
         <ClerkFullLogo className='relative m-auto size-96' />
@@ -26,10 +27,9 @@ function ClerkAuthLayout() {
         <div className='relative z-20 mt-auto'>
           <blockquote className='space-y-2'>
             <p className='text-lg'>
-              &ldquo; Lorem ipsum dolor sit amet consectetur adipisicing elit.
-              Sint, magni debitis inventore asperiores velit! &rdquo;
+              {t('routes.loremIpsumDolorSitAmetConsectetur')}
             </p>
-            <footer className='text-sm'>John Doe</footer>
+            <footer className='text-sm'>{t('routes.johnDoe')}</footer>
           </blockquote>
         </div>
       </div>
@@ -42,13 +42,13 @@ function ClerkAuthLayout() {
             }}
             contentProps={{ side: 'top', align: 'end', className: 'w-auto' }}
           >
-            Welcome to the example Clerk auth page. <br />
-            Back to{' '}
+            {t('routes.welcomeToTheExampleClerkAuth')} <br />
+            {t('routes.backTo')}{' '}
             <Link
               to='/'
               className='underline decoration-dashed underline-offset-2'
             >
-              Dashboard
+              {t('routes.dashboard')}
             </Link>{' '}
             ?
           </LearnMore>

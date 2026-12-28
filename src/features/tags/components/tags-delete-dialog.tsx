@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
@@ -27,10 +28,10 @@ export function TagsDeleteDialog({
     if (value.trim() !== currentRow.name) return
     deleteTag(currentRow.id, {
       onSuccess: () => {
-        toast.success('Tag deleted successfully.')
+        toast.success(t('tags.tagDeletedSuccessfully'))
         onOpenChange(false)
       },
-      onError: () => toast.error('Failed to delete tag.'),
+      onError: () => toast.error(t('tags.failedToDeleteTag')),
     })
   }
 
@@ -50,7 +51,7 @@ export function TagsDeleteDialog({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete Tag
+          {t('tags.deleteTag')}
         </span>
       }
       desc={
@@ -63,23 +64,23 @@ export function TagsDeleteDialog({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete{' '}
+            {t('tags.areYouSureYouWantTo')}{' '}
             <span className='font-bold'>{currentRow.name}</span>?
             <br />
-            This action cannot be undone.
+            {t('tags.thisActionCannotBeUndone')}
           </p>
           <Label className='my-2'>
-            Tag name:
+            {t('tags.tagName')}
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder='Enter tag name to confirm deletion.'
+              placeholder={t('tags.enterTagNameToConfirmDeletion')}
               autoFocus
             />
           </Label>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('tags.delete')}
       destructive
     />
   )

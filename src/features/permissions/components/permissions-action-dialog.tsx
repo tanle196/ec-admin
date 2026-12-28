@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { AxiosError } from 'axios'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -29,17 +30,17 @@ import { SelectDropdown } from '@/components/select-dropdown'
 import { useCreatePermission, usePermissionMeta } from '../hooks'
 
 const ACTION_OPTIONS = [
-  { label: 'Create', value: 'create' },
-  { label: 'Read', value: 'read' },
-  { label: 'Update', value: 'update' },
-  { label: 'Delete', value: 'delete' },
-  { label: 'Cancel', value: 'cancel' },
-  { label: 'Publish', value: 'publish' },
-  { label: 'Assign Role', value: 'assign.role' },
+  { label: t('permissions.create'), value: 'create' },
+  { label: t('permissions.read'), value: 'read' },
+  { label: t('permissions.update'), value: 'update' },
+  { label: t('permissions.delete'), value: 'delete' },
+  { label: t('permissions.cancel'), value: 'cancel' },
+  { label: t('permissions.publish'), value: 'publish' },
+  { label: t('permissions.assignRole'), value: 'assign.role' },
 ] as const
 
 const formSchema = z.object({
-  module: z.string().min(1, 'Module is required.'),
+  module: z.string().min(1, t('permissions.moduleIsRequired')),
   action: z.enum([
     'create',
     'read',
@@ -96,14 +97,14 @@ export function PermissionsActionDialog({
   const onSubmit = (values: PermissionForm) => {
     createPermission(values, {
       onSuccess: () => {
-        toast.success('Permission created successfully.')
+        toast.success(t('permissions.permissionCreatedSuccessfully'))
         onOpenChange(false)
       },
       onError: (error) => {
         if (error instanceof AxiosError && error.response?.status === 409) {
-          toast.error('Permission already exists for this module and action.')
+          toast.error(t('permissions.permissionAlreadyExistsForThisModule'))
         } else {
-          toast.error('Failed to create permission.')
+          toast.error(t('permissions.failedToCreatePermission'))
         }
       },
     })
@@ -119,9 +120,9 @@ export function PermissionsActionDialog({
     >
       <DialogContent className='sm:max-w-md'>
         <DialogHeader className='text-start'>
-          <DialogTitle>Add New Permission</DialogTitle>
+          <DialogTitle>{t('permissions.addNewPermission')}</DialogTitle>
           <DialogDescription>
-            Create a new permission by selecting a module and action.
+            {t('permissions.createANewPermissionBySelecting')}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -135,17 +136,20 @@ export function PermissionsActionDialog({
               name='module'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Module</FormLabel>
+                  <FormLabel>{t('permissions.module')}</FormLabel>
                   {moduleOptions.length > 0 ? (
                     <SelectDropdown
                       defaultValue={field.value}
                       onValueChange={field.onChange}
-                      placeholder='Select a module'
+                      placeholder={t('permissions.selectAModule')}
                       items={moduleOptions}
                     />
                   ) : (
                     <FormControl>
-                      <Input placeholder='e.g., users' {...field} />
+                      <Input
+                        placeholder={t('permissions.eGUsers')}
+                        {...field}
+                      />
                     </FormControl>
                   )}
                   <FormMessage />
@@ -157,11 +161,11 @@ export function PermissionsActionDialog({
               name='action'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Action</FormLabel>
+                  <FormLabel>{t('permissions.action')}</FormLabel>
                   <SelectDropdown
                     defaultValue={field.value}
                     onValueChange={field.onChange}
-                    placeholder='Select an action'
+                    placeholder={t('permissions.selectAnAction')}
                     items={ACTION_OPTIONS.map(({ label, value }) => ({
                       label,
                       value,
@@ -176,9 +180,12 @@ export function PermissionsActionDialog({
               name='description'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>{t('permissions.description')}</FormLabel>
                   <FormControl>
-                    <Input placeholder='Optional description...' {...field} />
+                    <Input
+                      placeholder={t('permissions.optionalDescription')}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -189,7 +196,7 @@ export function PermissionsActionDialog({
               name='isSystem'
               render={({ field }) => (
                 <FormItem className='flex items-center justify-between'>
-                  <FormLabel>System Permission</FormLabel>
+                  <FormLabel>{t('permissions.systemPermission')}</FormLabel>
                   <FormControl>
                     <Switch
                       checked={field.value}
@@ -203,7 +210,9 @@ export function PermissionsActionDialog({
         </Form>
         <DialogFooter>
           <Button type='submit' form='permission-form' disabled={isPending}>
-            {isPending ? 'Creating...' : 'Create permission'}
+            {isPending
+              ? t('permissions.creating')
+              : t('permissions.createPermission')}
           </Button>
         </DialogFooter>
       </DialogContent>

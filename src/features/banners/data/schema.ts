@@ -1,3 +1,4 @@
+import { t as i18nT } from 'i18next'
 import { type AdminBannerResponseDto } from '@/api/main'
 
 export type Banner = AdminBannerResponseDto
@@ -5,17 +6,17 @@ export type BannerPosition = Banner['position']
 export type BannerLinkType = Banner['linkType']
 
 export const bannerPositions: { label: string; value: BannerPosition }[] = [
-  { label: 'Hero', value: 'hero' },
-  { label: 'Promo Strip', value: 'promo_strip' },
-  { label: 'Mid Page', value: 'mid_page' },
-  { label: 'Popup', value: 'popup' },
+  { label: i18nT('banners.hero'), value: 'hero' },
+  { label: i18nT('banners.promoStrip'), value: 'promo_strip' },
+  { label: i18nT('banners.midPage'), value: 'mid_page' },
+  { label: i18nT('banners.popup'), value: 'popup' },
 ]
 
 export const bannerLinkTypes: { label: string; value: BannerLinkType }[] = [
   { label: 'URL', value: 'url' },
-  { label: 'Product', value: 'product' },
-  { label: 'Category', value: 'category' },
-  { label: 'Discount', value: 'discount' },
+  { label: i18nT('banners.product'), value: 'product' },
+  { label: i18nT('banners.category'), value: 'category' },
+  { label: i18nT('banners.discount'), value: 'discount' },
 ]
 
 export const positionLabel = (value: BannerPosition) =>

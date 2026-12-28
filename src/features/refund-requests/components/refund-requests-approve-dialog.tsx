@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -32,10 +33,11 @@ export function RefundRequestsApproveDialog({
       },
       {
         onSuccess: () => {
-          toast.success('Refund request approved.')
+          toast.success(t('refundRequests.refundRequestApproved'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to approve refund request.'),
+        onError: () =>
+          toast.error(t('refundRequests.failedToApproveRefundRequest')),
       }
     )
   }
@@ -49,25 +51,25 @@ export function RefundRequestsApproveDialog({
       }}
       handleConfirm={handleApprove}
       isLoading={isPending}
-      title='Approve Refund Request'
+      title={t('refundRequests.approveRefundRequest')}
       desc={
         <div className='space-y-4'>
           <p>
-            This will create and execute a refund for order{' '}
-            <span className='font-mono text-xs'>{currentRow.order_id}</span>.
-            This action cannot be undone.
+            {t('refundRequests.thisWillCreateAndExecuteA')}{' '}
+            <span className='font-mono text-xs'>{currentRow.order_id}</span>
+            {t('refundRequests.thisActionCannotBeUndone')}
           </p>
           <Label className='block space-y-2'>
-            <span>Admin note (optional)</span>
+            <span>{t('refundRequests.adminNoteOptional')}</span>
             <Textarea
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder='Enter an optional note'
+              placeholder={t('refundRequests.enterAnOptionalNote')}
             />
           </Label>
         </div>
       }
-      confirmText='Approve'
+      confirmText={t('refundRequests.approve')}
     />
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -28,13 +29,11 @@ export function CategoriesDeleteDialog({
     if (value.trim() !== currentRow.name) return
     deleteCategory(currentRow.id, {
       onSuccess: () => {
-        toast.success('Category deleted successfully.')
+        toast.success(t('categories.categoryDeletedSuccessfully'))
         onOpenChange(false)
       },
       onError: () =>
-        toast.error(
-          'Failed to delete category. Make sure it has no sub-categories.'
-        ),
+        toast.error(t('categories.failedToDeleteCategoryMakeSure')),
     })
   }
 
@@ -54,7 +53,7 @@ export function CategoriesDeleteDialog({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete Category
+          {t('categories.deleteCategory')}
         </span>
       }
       desc={
@@ -67,31 +66,31 @@ export function CategoriesDeleteDialog({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete{' '}
+            {t('categories.areYouSureYouWantTo')}{' '}
             <span className='font-bold'>{currentRow.name}</span>?
             <br />
-            This action cannot be undone.
+            {t('categories.thisActionCannotBeUndone')}
           </p>
 
           <Label className='my-2'>
-            Category name:
+            {t('categories.categoryName')}
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder='Enter category name to confirm deletion.'
+              placeholder={t('categories.enterCategoryNameToConfirmDeletion')}
               autoFocus
             />
           </Label>
 
           <Alert variant='destructive'>
-            <AlertTitle>Warning!</AlertTitle>
+            <AlertTitle>{t('categories.warning')}</AlertTitle>
             <AlertDescription>
-              Category must have no sub-categories before it can be deleted.
+              {t('categories.categoryMustHaveNoSubCategories')}
             </AlertDescription>
           </Alert>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('categories.delete')}
       destructive
     />
   )

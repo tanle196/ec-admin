@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
@@ -51,7 +52,7 @@ export function RecentSales({ orders, isLoading }: RecentOrdersProps) {
   if (orders.length === 0) {
     return (
       <p className='py-4 text-center text-sm text-muted-foreground'>
-        No recent orders.
+        {t('dashboard.noRecentOrders')}
       </p>
     )
   }

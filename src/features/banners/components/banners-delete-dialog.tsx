@@ -1,5 +1,6 @@
 'use client'
 
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/confirm-dialog'
@@ -22,10 +23,10 @@ export function BannersDeleteDialog({
   const handleDelete = () => {
     deleteBanner(currentRow.id, {
       onSuccess: () => {
-        toast.success('Banner deleted successfully.')
+        toast.success(t('banners.bannerDeletedSuccessfully'))
         onOpenChange(false)
       },
-      onError: () => toast.error('Failed to delete banner.'),
+      onError: () => toast.error(t('banners.failedToDeleteBanner')),
     })
   }
 
@@ -41,19 +42,18 @@ export function BannersDeleteDialog({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete Banner
+          {t('banners.deleteBanner')}
         </span>
       }
       desc={
         <p>
-          Are you sure you want to delete banner{' '}
+          {t('banners.areYouSureYouWantTo')}{' '}
           <span className='font-bold'>{currentRow.title}</span>?
           <br />
-          Its images will also be removed from storage. This action cannot be
-          undone.
+          {t('banners.itsImagesWillAlsoBeRemoved')}
         </p>
       }
-      confirmText='Delete'
+      confirmText={t('banners.delete')}
       destructive
     />
   )

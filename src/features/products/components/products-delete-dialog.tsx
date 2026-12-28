@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Input } from '@/components/ui/input'
@@ -27,10 +28,10 @@ export function ProductsDeleteDialog({
     if (value.trim() !== currentRow.name) return
     deleteProduct(currentRow.id, {
       onSuccess: () => {
-        toast.success('Product deleted successfully.')
+        toast.success(t('products.productDeletedSuccessfully'))
         onOpenChange(false)
       },
-      onError: () => toast.error('Failed to delete product.'),
+      onError: () => toast.error(t('products.failedToDeleteProduct')),
     })
   }
 
@@ -50,7 +51,7 @@ export function ProductsDeleteDialog({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete Product
+          {t('products.deleteProduct')}
         </span>
       }
       desc={
@@ -63,24 +64,24 @@ export function ProductsDeleteDialog({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete{' '}
+            {t('products.areYouSureYouWantTo')}{' '}
             <span className='font-bold'>{currentRow.name}</span>?
             <br />
-            This action cannot be undone.
+            {t('products.thisActionCannotBeUndone')}
           </p>
 
           <Label className='my-2'>
-            Product name:
+            {t('products.productName')}
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder='Enter product name to confirm deletion.'
+              placeholder={t('products.enterProductNameToConfirmDeletion')}
               autoFocus
             />
           </Label>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('products.delete')}
       destructive
     />
   )

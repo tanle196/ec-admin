@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
+import { t } from 'i18next'
 import { ImageIcon, UploadCloud, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -57,7 +58,9 @@ export function BannerImageField({
                 }}
               >
                 <X size={12} />
-                <span className='sr-only'>Discard selected image</span>
+                <span className='sr-only'>
+                  {t('banners.discardSelectedImage')}
+                </span>
               </Button>
             )}
           </div>
@@ -82,7 +85,7 @@ export function BannerImageField({
           onClick={() => inputRef.current?.click()}
         >
           <UploadCloud size={14} className='mr-1.5' />
-          {displayed ? 'Change image' : 'Upload image'}
+          {displayed ? t('banners.changeImage') : t('banners.uploadImage')}
         </Button>
         {error && (
           <p className='text-sm font-medium text-destructive'>{error}</p>

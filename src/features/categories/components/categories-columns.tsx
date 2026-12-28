@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { ImageIcon } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
@@ -36,7 +37,7 @@ export const categoriesColumns: ColumnDef<Category>[] = [
   {
     accessorKey: 'name',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Name' />
+      <DataTableColumnHeader column={column} title={t('categories.name')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-48 font-medium'>
@@ -48,7 +49,7 @@ export const categoriesColumns: ColumnDef<Category>[] = [
   {
     accessorKey: 'slug',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Slug' />
+      <DataTableColumnHeader column={column} title={t('categories.slug')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-48 font-mono text-xs text-muted-foreground'>
@@ -59,7 +60,7 @@ export const categoriesColumns: ColumnDef<Category>[] = [
   {
     accessorKey: 'sortOrder',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Order' />
+      <DataTableColumnHeader column={column} title={t('categories.order')} />
     ),
     cell: ({ row }) => (
       <span className='text-sm text-muted-foreground'>
@@ -71,13 +72,13 @@ export const categoriesColumns: ColumnDef<Category>[] = [
   {
     accessorKey: 'isActive',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Status' />
+      <DataTableColumnHeader column={column} title={t('categories.status')} />
     ),
     cell: ({ row }) => {
       const isActive = row.getValue('isActive') as boolean
       return (
         <Badge variant={isActive ? 'default' : 'secondary'}>
-          {isActive ? 'Active' : 'Inactive'}
+          {isActive ? t('categories.active') : t('categories.inactive')}
         </Badge>
       )
     },
@@ -86,7 +87,10 @@ export const categoriesColumns: ColumnDef<Category>[] = [
   {
     accessorKey: 'createdAt',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Created At' />
+      <DataTableColumnHeader
+        column={column}
+        title={t('categories.createdAt')}
+      />
     ),
     cell: ({ row }) => {
       const date = row.getValue('createdAt') as Date
