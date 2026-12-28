@@ -3,6 +3,7 @@ import { adminAuthControllerRefresh } from '@/api/main'
 import { createClient } from '@/api/main/client'
 import { useAuthStore } from '@/stores/auth-store'
 import { getCookie, setCookie } from '@/lib/cookies'
+import { getLanguage } from '@/lib/i18n'
 import { ACCESS_TOKEN, REFRESH_TOKEN } from '@/constants/cookies'
 
 const REFRESH_URL = '/admin/auth/refresh'
@@ -62,6 +63,8 @@ export const createApiClient = () => {
         config.headers.set('Authorization', `Bearer ${token}`)
       }
     }
+    // Lets the API answer error messages and emails in the UI language.
+    config.headers.set('Accept-Language', getLanguage())
 
     return config
   })
