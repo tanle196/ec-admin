@@ -43,7 +43,8 @@ jobs:
 
   test:
     name: Test (Vitest browser)
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.59 has no Chromium build for Ubuntu 26.04 (ubuntu-latest)
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
