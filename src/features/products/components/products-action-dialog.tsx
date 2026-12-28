@@ -165,8 +165,7 @@ export function ProductsActionDialog({
           <DialogDescription>
             {isEdit
               ? i18nT('products.updateTheProductHere')
-              : i18nT('products.createNewProductHere')}
-            {' '}
+              : i18nT('products.createNewProductHere')}{' '}
             {i18nT('products.clickSaveWhenYouReDone')}
           </DialogDescription>
         </DialogHeader>
