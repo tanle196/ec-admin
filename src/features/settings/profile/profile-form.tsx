@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { useAuthStore } from '@/stores/auth-store'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -22,8 +23,8 @@ import { useUpdateProfile } from '@/features/users/hooks/useUpdateProfile'
 const profileFormSchema = z.object({
   fullName: z
     .string()
-    .min(2, 'Name must be at least 2 characters.')
-    .max(50, 'Name must not be longer than 50 characters.'),
+    .min(2, t('settings.nameMustBeAtLeast2'))
+    .max(50, t('settings.nameMustNotBeLongerThan')),
 })
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>
@@ -58,16 +59,16 @@ export function ProfileForm() {
           name='fullName'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Full Name</FormLabel>
+              <FormLabel>{t('settings.fullName')}</FormLabel>
               <FormControl>
                 {isLoading ? (
                   <Skeleton className='h-9 w-full' />
                 ) : (
-                  <Input placeholder='Your full name' {...field} />
+                  <Input placeholder={t('settings.yourFullName')} {...field} />
                 )}
               </FormControl>
               <FormDescription>
-                This is your display name visible across the platform.
+                {t('settings.thisIsYourDisplayNameVisible')}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -75,7 +76,7 @@ export function ProfileForm() {
         />
 
         <FormItem>
-          <FormLabel>Email</FormLabel>
+          <FormLabel>{t('settings.email')}</FormLabel>
           {isLoading ? (
             <Skeleton className='h-9 w-full' />
           ) : (
@@ -86,12 +87,12 @@ export function ProfileForm() {
             />
           )}
           <FormDescription>
-            Email cannot be changed from this page.
+            {t('settings.emailCannotBeChangedFromThis')}
           </FormDescription>
         </FormItem>
 
         <FormItem>
-          <FormLabel>User Code</FormLabel>
+          <FormLabel>{t('settings.userCode')}</FormLabel>
           {isLoading ? (
             <Skeleton className='h-9 w-full' />
           ) : (
@@ -102,13 +103,13 @@ export function ProfileForm() {
             />
           )}
           <FormDescription>
-            Your unique identifier in the system.
+            {t('settings.yourUniqueIdentifierInTheSystem')}
           </FormDescription>
         </FormItem>
 
         {roles.length > 0 && (
           <FormItem>
-            <FormLabel>Roles</FormLabel>
+            <FormLabel>{t('settings.roles')}</FormLabel>
             <div className='flex flex-wrap gap-2 pt-1'>
               {roles.map((role) => (
                 <Badge key={role} variant='secondary'>
@@ -117,7 +118,7 @@ export function ProfileForm() {
               ))}
             </div>
             <FormDescription>
-              Roles are managed by administrators.
+              {t('settings.rolesAreManagedByAdministrators')}
             </FormDescription>
           </FormItem>
         )}
@@ -128,7 +129,7 @@ export function ProfileForm() {
             isLoading || isPending || !form.formState.isDirty || !canUpdate
           }
         >
-          {isPending ? 'Saving…' : 'Update profile'}
+          {isPending ? t('settings.saving') : t('settings.updateProfile')}
         </Button>
       </form>
     </Form>

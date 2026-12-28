@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { t } from 'i18next'
 import { CheckCircle2, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -20,7 +21,7 @@ export function VerifyEmail({ verified }: VerifyEmailProps) {
       <Card className='max-w-md gap-4'>
         <CardHeader>
           <CardTitle className='text-base tracking-tight'>
-            Email Verification
+            {t('auth.emailVerification')}
           </CardTitle>
         </CardHeader>
         <CardContent className='flex flex-col items-center gap-4 py-4'>
@@ -28,17 +29,17 @@ export function VerifyEmail({ verified }: VerifyEmailProps) {
             <>
               <CheckCircle2 className='h-12 w-12 text-green-500' />
               <p className='text-center text-sm text-muted-foreground'>
-                Your account has been successfully verified!
+                {t('auth.yourAccountHasBeenSuccessfullyVerified')}
               </p>
               <Button asChild className='mt-2 w-full'>
-                <Link to='/sign-in'>Sign in</Link>
+                <Link to='/sign-in'>{t('auth.signIn')}</Link>
               </Button>
             </>
           ) : (
             <>
               <XCircle className='h-12 w-12 text-destructive' />
               <p className='text-center text-sm text-muted-foreground'>
-                Verification failed. The link may be invalid or expired.
+                {t('auth.verificationFailedTheLinkMayBe')}
               </p>
             </>
           )}
@@ -50,14 +51,14 @@ export function VerifyEmail({ verified }: VerifyEmailProps) {
                 to='/sign-up'
                 className='underline underline-offset-4 hover:text-primary'
               >
-                Register again
+                {t('auth.registerAgain')}
               </Link>{' '}
               or{' '}
               <Link
                 to='/sign-in'
                 className='underline underline-offset-4 hover:text-primary'
               >
-                sign in
+                {t('auth.signIn3')}
               </Link>
               .
             </p>

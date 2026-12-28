@@ -1,5 +1,6 @@
 import { format } from 'date-fns'
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { LongText } from '@/components/long-text'
@@ -10,7 +11,7 @@ export const rolesColumns: ColumnDef<Role>[] = [
   {
     accessorKey: 'name',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Name' />
+      <DataTableColumnHeader column={column} title={t('roles.name')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-48 font-medium'>
@@ -22,7 +23,7 @@ export const rolesColumns: ColumnDef<Role>[] = [
   {
     accessorKey: 'description',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Description' />
+      <DataTableColumnHeader column={column} title={t('roles.description')} />
     ),
     cell: ({ row }) => {
       const description = row.getValue('description') as string | undefined
@@ -39,7 +40,11 @@ export const rolesColumns: ColumnDef<Role>[] = [
     cell: ({ row }) => {
       const permissions = row.original.permissions ?? []
       if (permissions.length === 0) {
-        return <span className='text-sm text-muted-foreground'>None</span>
+        return (
+          <span className='text-sm text-muted-foreground'>
+            {t('roles.none')}
+          </span>
+        )
       }
       return (
         <Badge variant='secondary'>
@@ -52,7 +57,7 @@ export const rolesColumns: ColumnDef<Role>[] = [
   {
     accessorKey: 'createdAt',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Created At' />
+      <DataTableColumnHeader column={column} title={t('roles.createdAt')} />
     ),
     cell: ({ row }) => {
       const date = row.getValue('createdAt') as Date

@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -28,7 +29,7 @@ import { type Role } from '../data/schema'
 import { useCreateRole, useUpdateRole } from '../hooks'
 
 const formSchema = z.object({
-  name: z.string().min(1, 'Role name is required.'),
+  name: z.string().min(1, t('roles.roleNameIsRequired')),
   description: z.string().optional(),
 })
 
@@ -73,19 +74,19 @@ export function RolesActionDialog({
         { id: currentRow.id, body: values },
         {
           onSuccess: () => {
-            toast.success('Role updated successfully.')
+            toast.success(t('roles.roleUpdatedSuccessfully'))
             onOpenChange(false)
           },
-          onError: () => toast.error('Failed to update role.'),
+          onError: () => toast.error(t('roles.failedToUpdateRole')),
         }
       )
     } else {
       createRole(values, {
         onSuccess: () => {
-          toast.success('Role created successfully.')
+          toast.success(t('roles.roleCreatedSuccessfully'))
           onOpenChange(false)
         },
-        onError: () => toast.error('Failed to create role.'),
+        onError: () => toast.error(t('roles.failedToCreateRole')),
       })
     }
   }
@@ -100,10 +101,14 @@ export function RolesActionDialog({
     >
       <DialogContent className='sm:max-w-md'>
         <DialogHeader className='text-start'>
-          <DialogTitle>{isEdit ? 'Edit Role' : 'Add New Role'}</DialogTitle>
+          <DialogTitle>
+            {isEdit ? t('roles.editRole') : t('roles.addNewRole')}
+          </DialogTitle>
           <DialogDescription>
-            {isEdit ? 'Update the role details.' : 'Create a new role.'} Click
-            save when you&apos;re done.
+            {isEdit
+              ? t('roles.updateTheRoleDetails')
+              : t('roles.createANewRole')}{' '}
+            {t('roles.clickSaveWhenYouReDone')}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -117,9 +122,9 @@ export function RolesActionDialog({
               name='name'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>{t('roles.name')}</FormLabel>
                   <FormControl>
-                    <Input placeholder='e.g., manager' {...field} />
+                    <Input placeholder={t('roles.eGManager')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -130,10 +135,10 @@ export function RolesActionDialog({
               name='description'
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>{t('roles.description')}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder='Describe the role...'
+                      placeholder={t('roles.describeTheRole')}
                       className='resize-none'
                       rows={3}
                       {...field}
@@ -147,7 +152,7 @@ export function RolesActionDialog({
         </Form>
         <DialogFooter>
           <Button type='submit' form='role-form' disabled={isPending}>
-            {isPending ? 'Saving...' : 'Save changes'}
+            {isPending ? t('roles.saving') : t('roles.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

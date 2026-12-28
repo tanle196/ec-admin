@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -28,10 +29,10 @@ export function RolesDeleteDialog({
     if (value.trim() !== currentRow.name) return
     deleteRole(currentRow.id, {
       onSuccess: () => {
-        toast.success('Role deleted successfully.')
+        toast.success(t('roles.roleDeletedSuccessfully'))
         onOpenChange(false)
       },
-      onError: () => toast.error('Failed to delete role.'),
+      onError: () => toast.error(t('roles.failedToDeleteRole')),
     })
   }
 
@@ -51,7 +52,7 @@ export function RolesDeleteDialog({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete Role
+          {t('roles.deleteRole')}
         </span>
       }
       desc={
@@ -64,31 +65,31 @@ export function RolesDeleteDialog({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete{' '}
+            {t('roles.areYouSureYouWantTo')}{' '}
             <span className='font-bold'>{currentRow.name}</span>?
             <br />
-            This action cannot be undone.
+            {t('roles.thisActionCannotBeUndone')}
           </p>
 
           <Label className='my-2'>
-            Role name:
+            {t('roles.roleName')}
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder='Enter role name to confirm deletion.'
+              placeholder={t('roles.enterRoleNameToConfirmDeletion')}
               autoFocus
             />
           </Label>
 
           <Alert variant='destructive'>
-            <AlertTitle>Warning!</AlertTitle>
+            <AlertTitle>{t('roles.warning')}</AlertTitle>
             <AlertDescription>
-              Please be careful, this operation cannot be rolled back.
+              {t('roles.pleaseBeCarefulThisOperationCannot')}
             </AlertDescription>
           </Alert>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('roles.delete')}
       destructive
     />
   )

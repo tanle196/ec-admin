@@ -1,4 +1,5 @@
 import { type ColumnDef } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { cn } from '@/lib/utils'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DataTableColumnHeader } from '@/components/data-table'
@@ -16,7 +17,7 @@ export const usersColumns: ColumnDef<User>[] = [
           (table.getIsSomePageRowsSelected() && 'indeterminate')
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label='Select all'
+        aria-label={t('users.selectAll')}
         className='translate-y-0.5'
       />
     ),
@@ -27,7 +28,7 @@ export const usersColumns: ColumnDef<User>[] = [
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label='Select row'
+        aria-label={t('users.selectRow')}
         className='translate-y-0.5'
       />
     ),
@@ -37,7 +38,7 @@ export const usersColumns: ColumnDef<User>[] = [
   {
     accessorKey: 'email',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Email' />
+      <DataTableColumnHeader column={column} title={t('users.email')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-48 ps-3'>{row.getValue('email')}</LongText>
@@ -53,7 +54,7 @@ export const usersColumns: ColumnDef<User>[] = [
   {
     accessorKey: 'fullName',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Name' />
+      <DataTableColumnHeader column={column} title={t('users.name')} />
     ),
     cell: ({ row }) => (
       <LongText className='max-w-36'>{row.getValue('fullName')}</LongText>
@@ -63,7 +64,7 @@ export const usersColumns: ColumnDef<User>[] = [
   {
     id: 'role',
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title='Role' />
+      <DataTableColumnHeader column={column} title={t('users.role')} />
     ),
     cell: ({ row }) => {
       const roles = row.original.roles

@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/auth-store'
 import { setCookie } from '@/lib/cookies'
@@ -32,9 +33,9 @@ export const useAuthActions = () => {
 
     toast.promise(registerFlow, {
       id: 'register',
-      loading: 'Creating account...',
-      success: 'Account created! Please verify your email.',
-      error: (err) => getErrorMessage(err, 'Registration failed'),
+      loading: t('auth.creatingAccount'),
+      success: t('auth.accountCreatedPleaseVerifyYourEmail'),
+      error: (err) => getErrorMessage(err, t('auth.registrationFailed')),
     })
 
     try {
@@ -52,10 +53,10 @@ export const useAuthActions = () => {
 
     toast.promise(verifyFlow, {
       id: 'verify',
-      loading: 'Verifying account...',
-      success: 'Account verified! Please sign in.',
+      loading: t('auth.verifyingAccount'),
+      success: t('auth.accountVerifiedPleaseSignIn'),
       error: (err) =>
-        getErrorMessage(err, 'Verification failed. Invalid or expired code.'),
+        getErrorMessage(err, t('auth.verificationFailedInvalidOrExpiredCode')),
     })
 
     try {
@@ -100,9 +101,9 @@ export const useAuthActions = () => {
 
     toast.promise(loginFlow, {
       id: 'login',
-      loading: 'Signing in...',
-      success: 'Welcome back!',
-      error: (err) => getErrorMessage(err, 'Login failed'),
+      loading: t('auth.signingIn'),
+      success: t('auth.welcomeBack'),
+      error: (err) => getErrorMessage(err, t('auth.loginFailed')),
     })
 
     try {

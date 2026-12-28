@@ -1,23 +1,24 @@
+import { t } from 'i18next'
 import { Shield, UserCheck, Users, CreditCard } from 'lucide-react'
 
 export const roleList = [
   {
-    label: 'Superadmin',
+    label: t('users.superadmin'),
     value: 'super-admin',
     icon: Shield,
   },
   {
-    label: 'Admin',
+    label: t('users.admin'),
     value: 'admin',
     icon: UserCheck,
   },
   {
-    label: 'Manager',
+    label: t('users.manager'),
     value: 'member',
     icon: Users,
   },
   {
-    label: 'Cashier',
+    label: t('users.cashier'),
     value: 'cashier',
     icon: CreditCard,
   },

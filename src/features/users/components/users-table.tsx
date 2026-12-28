@@ -6,6 +6,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { type UserListQueryDto } from '@/api/main'
 import { cn } from '@/lib/utils'
 import { type NavigateFn, useTableUrlState } from '@/hooks/use-table-url-state'
@@ -125,12 +126,12 @@ export function UsersTable({ search, navigate }: DataTableProps) {
     >
       <DataTableToolbar
         table={table}
-        searchPlaceholder='Filter users...'
+        searchPlaceholder={t('users.filterUsers')}
         searchKey='email'
         filters={[
           {
             columnId: 'role',
-            title: 'Role',
+            title: t('users.role'),
             options: roleList.map((role) => ({ ...role })),
           },
         ]}
@@ -194,7 +195,7 @@ export function UsersTable({ search, navigate }: DataTableProps) {
                   colSpan={columns.length}
                   className='h-24 text-center'
                 >
-                  No results.
+                  {t('users.noResults')}
                 </TableCell>
               </TableRow>
             )}

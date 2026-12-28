@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { t } from 'i18next'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import {
@@ -31,15 +32,16 @@ import { useAssignUserRoles } from '../hooks'
 
 const formSchema = z
   .object({
-    firstName: z.string().min(1, 'First Name is required.'),
-    lastName: z.string().min(1, 'Last Name is required.'),
-    username: z.string().min(1, 'Username is required.'),
-    phoneNumber: z.string().min(1, 'Phone number is required.'),
+    firstName: z.string().min(1, t('users.firstNameIsRequired')),
+    lastName: z.string().min(1, t('users.lastNameIsRequired')),
+    username: z.string().min(1, t('users.usernameIsRequired')),
+    phoneNumber: z.string().min(1, t('users.phoneNumberIsRequired')),
     email: z.email({
-      error: (iss) => (iss.input === '' ? 'Email is required.' : undefined),
+      error: (iss) =>
+        iss.input === '' ? t('users.emailIsRequired') : undefined,
     }),
     password: z.string().transform((pwd) => pwd.trim()),
-    roleId: z.string().min(1, 'Role is required.'),
+    roleId: z.string().min(1, t('users.roleIsRequired')),
     confirmPassword: z.string().transform((pwd) => pwd.trim()),
     isEdit: z.boolean(),
   })
@@ -49,7 +51,7 @@ const formSchema = z
       return data.password.length > 0
     },
     {
-      message: 'Password is required.',
+      message: t('users.passwordIsRequired'),
       path: ['password'],
     }
   )
@@ -59,7 +61,7 @@ const formSchema = z
       return password.length >= 8
     },
     {
-      message: 'Password must be at least 8 characters long.',
+      message: t('users.passwordMustBeAtLeast8'),
       path: ['password'],
     }
   )
@@ -69,7 +71,7 @@ const formSchema = z
       return /[a-z]/.test(password)
     },
     {
-      message: 'Password must contain at least one lowercase letter.',
+      message: t('users.passwordMustContainAtLeastOne'),
       path: ['password'],
     }
   )
@@ -79,7 +81,7 @@ const formSchema = z
       return /\d/.test(password)
     },
     {
-      message: 'Password must contain at least one number.',
+      message: t('users.passwordMustContainAtLeastOne2'),
       path: ['password'],
     }
   )
@@ -89,7 +91,7 @@ const formSchema = z
       return password === confirmPassword
     },
     {
-      message: "Passwords don't match.",
+      message: t('users.passwordsDonTMatch'),
       path: ['confirmPassword'],
     }
   )
@@ -182,15 +184,15 @@ export function UsersActionDialog({
         { id: currentRow.id, roleIds: [values.roleId] },
         {
           onSuccess: () => {
-            toast.success('User roles updated successfully.')
+            toast.success(t('users.userRolesUpdatedSuccessfully'))
             onOpenChange(false)
           },
-          onError: () => toast.error('Failed to update user roles.'),
+          onError: () => toast.error(t('users.failedToUpdateUserRoles')),
         }
       )
     } else {
       // Create flow: placeholder until a create user API is available
-      toast.info('User creation via API not yet implemented.')
+      toast.info(t('users.userCreationViaApiNotYet'))
     }
   }
 
@@ -206,10 +208,14 @@ export function UsersActionDialog({
     >
       <DialogContent className='sm:max-w-lg'>
         <DialogHeader className='text-start'>
-          <DialogTitle>{isEdit ? 'Edit User' : 'Add New User'}</DialogTitle>
+          <DialogTitle>
+            {isEdit ? t('users.editUser') : t('users.addNewUser')}
+          </DialogTitle>
           <DialogDescription>
-            {isEdit ? 'Update the user here. ' : 'Create new user here. '}
-            Click save when you&apos;re done.
+            {isEdit
+              ? t('users.updateTheUserHere')
+              : t('users.createNewUserHere')}{' '}
+            {t('users.clickSaveWhenYouReDone')}
           </DialogDescription>
         </DialogHeader>
         <div className='h-105 w-[calc(100%+0.75rem)] overflow-y-auto py-1 pe-3'>
@@ -225,11 +231,11 @@ export function UsersActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      First Name
+                      {t('users.firstName')}
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder='John'
+                        placeholder={t('users.john')}
                         className='col-span-4'
                         autoComplete='off'
                         {...field}
@@ -245,11 +251,11 @@ export function UsersActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Last Name
+                      {t('users.lastName')}
                     </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder='Doe'
+                        placeholder={t('users.doe')}
                         className='col-span-4'
                         autoComplete='off'
                         {...field}
@@ -265,7 +271,7 @@ export function UsersActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Username
+                      {t('users.username')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -283,7 +289,9 @@ export function UsersActionDialog({
                 name='email'
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
-                    <FormLabel className='col-span-2 text-end'>Email</FormLabel>
+                    <FormLabel className='col-span-2 text-end'>
+                      {t('users.email')}
+                    </FormLabel>
                     <FormControl>
                       <Input
                         placeholder='john.doe@gmail.com'
@@ -301,7 +309,7 @@ export function UsersActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Phone Number
+                      {t('users.phoneNumber')}
                     </FormLabel>
                     <FormControl>
                       <Input
@@ -319,11 +327,13 @@ export function UsersActionDialog({
                 name='roleId'
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
-                    <FormLabel className='col-span-2 text-end'>Role</FormLabel>
+                    <FormLabel className='col-span-2 text-end'>
+                      {t('users.role')}
+                    </FormLabel>
                     <SelectDropdown
                       defaultValue={field.value}
                       onValueChange={field.onChange}
-                      placeholder='Select a role'
+                      placeholder={t('users.selectARole')}
                       className='col-span-4'
                       items={roleOptions}
                     />
@@ -337,11 +347,11 @@ export function UsersActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Password
+                      {t('users.password')}
                     </FormLabel>
                     <FormControl>
                       <PasswordInput
-                        placeholder='e.g., S3cur3P@ssw0rd'
+                        placeholder={t('users.eGS3cur3pSsw0rd')}
                         className='col-span-4'
                         {...field}
                       />
@@ -356,12 +366,12 @@ export function UsersActionDialog({
                 render={({ field }) => (
                   <FormItem className='grid grid-cols-6 items-center space-y-0 gap-x-4 gap-y-1'>
                     <FormLabel className='col-span-2 text-end'>
-                      Confirm Password
+                      {t('users.confirmPassword')}
                     </FormLabel>
                     <FormControl>
                       <PasswordInput
                         disabled={!isPasswordTouched}
-                        placeholder='e.g., S3cur3P@ssw0rd'
+                        placeholder={t('users.eGS3cur3pSsw0rd')}
                         className='col-span-4'
                         {...field}
                       />
@@ -375,7 +385,7 @@ export function UsersActionDialog({
         </div>
         <DialogFooter>
           <Button type='submit' form='user-form' disabled={isAssigning}>
-            {isAssigning ? 'Saving...' : 'Save changes'}
+            {isAssigning ? t('users.saving') : t('users.saveChanges')}
           </Button>
         </DialogFooter>
       </DialogContent>

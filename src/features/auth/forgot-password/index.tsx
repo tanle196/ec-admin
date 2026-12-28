@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { t } from 'i18next'
 import {
   Card,
   CardContent,
@@ -16,11 +17,11 @@ export function ForgotPassword() {
       <Card className='max-w-sm gap-4 sm:min-w-sm'>
         <CardHeader>
           <CardTitle className='text-lg tracking-tight'>
-            Forgot Password
+            {t('auth.forgotPassword')}
           </CardTitle>
           <CardDescription>
-            Enter your registered email and <br /> we will send you a link to
-            reset your password.
+            {t('auth.enterYourRegisteredEmailAnd')} <br />{' '}
+            {t('auth.weWillSendYouALink')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -28,12 +29,12 @@ export function ForgotPassword() {
         </CardContent>
         <CardFooter>
           <p className='mx-auto px-8 text-center text-sm text-balance text-muted-foreground'>
-            Don't have an account?{' '}
+            {t('auth.donTHaveAnAccount')}{' '}
             <Link
               to='/sign-up'
               className='underline underline-offset-4 hover:text-primary'
             >
-              Sign up
+              {t('auth.signUp')}
             </Link>
             .
           </p>

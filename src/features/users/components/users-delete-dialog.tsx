@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
@@ -42,7 +43,7 @@ export function UsersDeleteDialog({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete User
+          {t('users.deleteUser')}
         </span>
       }
       desc={
@@ -55,35 +56,35 @@ export function UsersDeleteDialog({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete{' '}
+            {t('users.areYouSureYouWantTo')}{' '}
             <span className='font-bold'>{currentRow.fullName}</span>?
             <br />
-            This action will permanently remove the user with the role of{' '}
+            {t('users.thisActionWillPermanentlyRemoveThe')}{' '}
             <span className='font-bold'>
               {currentRow.roles[0]?.name.toUpperCase()}
             </span>{' '}
-            from the system. This cannot be undone.
+            {t('users.fromTheSystemThisCannotBe')}
           </p>
 
           <Label className='my-2'>
-            Username:
+            {t('users.username2')}
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
-              placeholder='Enter username to confirm deletion.'
+              placeholder={t('users.enterUsernameToConfirmDeletion')}
               autoFocus
             />
           </Label>
 
           <Alert variant='destructive'>
-            <AlertTitle>Warning!</AlertTitle>
+            <AlertTitle>{t('users.warning')}</AlertTitle>
             <AlertDescription>
-              Please be careful, this operation can not be rolled back.
+              {t('users.pleaseBeCarefulThisOperationCan')}
             </AlertDescription>
           </Alert>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('users.delete')}
       destructive
     />
   )

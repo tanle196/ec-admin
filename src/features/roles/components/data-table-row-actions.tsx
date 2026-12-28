@@ -1,5 +1,6 @@
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import { type Row } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { Trash2, Pencil, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -28,7 +29,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
           className='flex h-8 w-8 p-0 data-[state=open]:bg-muted'
         >
           <DotsHorizontalIcon className='h-4 w-4' />
-          <span className='sr-only'>Open menu</span>
+          <span className='sr-only'>{t('roles.openMenu')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-40'>
@@ -38,7 +39,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
             setOpen('edit')
           }}
         >
-          Edit
+          {t('roles.edit')}
           <DropdownMenuShortcut>
             <Pencil size={16} />
           </DropdownMenuShortcut>
@@ -50,7 +51,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
             setOpen('assign')
           }}
         >
-          Assign Permissions
+          {t('roles.assignPermissions')}
           <DropdownMenuShortcut>
             <ShieldCheck size={16} />
           </DropdownMenuShortcut>
@@ -63,7 +64,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
           }}
           className='text-red-500!'
         >
-          Delete
+          {t('roles.delete')}
           <DropdownMenuShortcut>
             <Trash2 size={16} />
           </DropdownMenuShortcut>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { type Table } from '@tanstack/react-table'
+import { t } from 'i18next'
 import { AlertTriangle } from 'lucide-react'
 import { toast } from 'sonner'
 import { sleep } from '@/lib/utils'
@@ -36,7 +37,7 @@ export function TasksMultiDeleteDialog<TData>({
     onOpenChange(false)
 
     toast.promise(sleep(2000), {
-      loading: 'Deleting tasks...',
+      loading: t('tasks.deletingTasks'),
       success: () => {
         setValue('')
         table.resetRowSelection()
@@ -44,7 +45,7 @@ export function TasksMultiDeleteDialog<TData>({
           selectedRows.length > 1 ? 'tasks' : 'task'
         }`
       },
-      error: 'Error',
+      error: t('tasks.error'),
     })
   }
 
@@ -60,7 +61,7 @@ export function TasksMultiDeleteDialog<TData>({
             className='me-1 inline-block stroke-destructive'
             size={18}
           />{' '}
-          Delete {selectedRows.length}{' '}
+          {t('tasks.delete')} {selectedRows.length}{' '}
           {selectedRows.length > 1 ? 'tasks' : 'task'}
         </span>
       }
@@ -74,12 +75,14 @@ export function TasksMultiDeleteDialog<TData>({
           className='space-y-4'
         >
           <p className='mb-2'>
-            Are you sure you want to delete the selected tasks? <br />
-            This action cannot be undone.
+            {t('tasks.areYouSureYouWantTo')} <br />
+            {t('tasks.thisActionCannotBeUndone')}
           </p>
 
           <Label className='my-4 flex flex-col items-start gap-1.5'>
-            <span className=''>Confirm by typing "{CONFIRM_WORD}":</span>
+            <span className=''>
+              {t('tasks.confirmByTyping', { CONFIRM_WORD })}
+            </span>
             <Input
               value={value}
               onChange={(e) => setValue(e.target.value)}
@@ -89,14 +92,14 @@ export function TasksMultiDeleteDialog<TData>({
           </Label>
 
           <Alert variant='destructive'>
-            <AlertTitle>Warning!</AlertTitle>
+            <AlertTitle>{t('tasks.warning')}</AlertTitle>
             <AlertDescription>
-              Please be careful, this operation can not be rolled back.
+              {t('tasks.pleaseBeCarefulThisOperationCan')}
             </AlertDescription>
           </Alert>
         </form>
       }
-      confirmText='Delete'
+      confirmText={t('tasks.delete')}
       destructive
     />
   )
