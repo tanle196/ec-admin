@@ -1,3 +1,4 @@
+import { t } from 'i18next'
 import {
   Construction,
   LayoutDashboard,
@@ -49,118 +50,118 @@ export const sidebarData: SidebarData = {
     {
       name: 'Shadcn Admin',
       logo: Command,
-      plan: 'Vite + ShadcnUI',
+      plan: t('common.viteShadcnui'),
     },
     {
       name: 'Acme Inc',
       logo: GalleryVerticalEnd,
-      plan: 'Enterprise',
+      plan: t('common.enterprise'),
     },
     {
       name: 'Acme Corp.',
       logo: AudioWaveform,
-      plan: 'Startup',
+      plan: t('common.startup'),
     },
   ],
   navGroups: [
     {
-      title: 'General',
+      title: t('common.general'),
       items: [
         {
-          title: 'Dashboard',
+          title: t('common.dashboard'),
           url: '/',
           icon: LayoutDashboard,
         },
         {
-          title: 'Tasks',
+          title: t('common.tasks'),
           url: '/tasks',
           icon: ListTodo,
         },
         {
-          title: 'Apps',
+          title: t('common.apps'),
           url: '/apps',
           icon: Package,
         },
         {
-          title: 'Chats',
+          title: t('common.chats'),
           url: '/chats',
           badge: '3',
           icon: MessagesSquare,
         },
         {
-          title: 'Catalog',
+          title: t('common.catalog'),
           icon: Boxes,
           items: [
             {
-              title: 'Products',
+              title: t('common.products'),
               url: '/products',
               icon: ShoppingBag,
             },
             {
-              title: 'Categories',
+              title: t('common.categories'),
               url: '/categories',
               icon: Tag,
             },
             {
-              title: 'Discounts',
+              title: t('common.discounts'),
               url: '/discounts',
               icon: Ticket,
             },
             {
-              title: 'Banners',
+              title: t('common.banners'),
               url: '/banners',
               icon: GalleryHorizontal,
             },
           ],
         },
         {
-          title: 'Sales',
+          title: t('common.sales'),
           icon: Receipt,
           items: [
             {
-              title: 'Orders',
+              title: t('common.orders'),
               url: '/orders',
               icon: ShoppingCart,
             },
             {
-              title: 'Payments',
+              title: t('common.payments'),
               url: '/payments',
               icon: CreditCard,
             },
             {
-              title: 'Refund Requests',
+              title: t('common.refundRequests'),
               url: '/refund-requests',
               icon: Undo2,
             },
           ],
         },
         {
-          title: 'Customers',
+          title: t('common.customers'),
           icon: Contact,
           items: [
             {
-              title: 'Users',
+              title: t('common.users'),
               url: '/users',
               icon: Users,
             },
             {
-              title: 'Reviews',
+              title: t('common.reviews'),
               url: '/reviews',
               icon: Star,
             },
           ],
         },
         {
-          title: 'Access Control',
+          title: t('common.accessControl'),
           icon: ShieldCog,
           items: [
             {
-              title: 'Roles',
+              title: t('common.roles'),
               url: '/roles',
               icon: Shield,
             },
             {
-              title: 'Permissions',
+              title: t('common.permissions'),
               url: '/permissions',
               icon: KeyRound,
             },
@@ -169,26 +170,26 @@ export const sidebarData: SidebarData = {
       ],
     },
     {
-      title: 'Pages',
+      title: t('common.pages'),
       items: [
         {
-          title: 'Auth',
+          title: t('common.auth'),
           icon: ShieldCheck,
           items: [
             {
-              title: 'Sign In',
+              title: t('common.signIn'),
               url: '/sign-in',
             },
             {
-              title: 'Sign In (2 Col)',
+              title: t('common.signIn2Col'),
               url: '/sign-in-2',
             },
             {
-              title: 'Sign Up',
+              title: t('common.signUp'),
               url: '/sign-up',
             },
             {
-              title: 'Forgot Password',
+              title: t('common.forgotPassword'),
               url: '/forgot-password',
             },
             {
@@ -198,49 +199,49 @@ export const sidebarData: SidebarData = {
           ],
         },
         {
-          title: 'Secured by Clerk',
+          title: t('common.securedByClerk'),
           icon: ClerkLogo,
           items: [
             {
-              title: 'Sign In',
+              title: t('common.signIn'),
               url: '/clerk/sign-in',
             },
             {
-              title: 'Sign Up',
+              title: t('common.signUp'),
               url: '/clerk/sign-up',
             },
             {
-              title: 'User Management',
+              title: t('common.userManagement'),
               url: '/clerk/user-management',
             },
           ],
         },
         {
-          title: 'Errors',
+          title: t('common.errors'),
           icon: Bug,
           items: [
             {
-              title: 'Unauthorized',
+              title: t('common.unauthorized'),
               url: '/errors/unauthorized',
               icon: Lock,
             },
             {
-              title: 'Forbidden',
+              title: t('common.forbidden'),
               url: '/errors/forbidden',
               icon: UserX,
             },
             {
-              title: 'Not Found',
+              title: t('common.notFound'),
               url: '/errors/not-found',
               icon: FileX,
             },
             {
-              title: 'Internal Server Error',
+              title: t('common.internalServerError'),
               url: '/errors/internal-server-error',
               icon: ServerOff,
             },
             {
-              title: 'Maintenance Error',
+              title: t('common.maintenanceError'),
               url: '/errors/maintenance-error',
               icon: Construction,
             },
@@ -249,41 +250,41 @@ export const sidebarData: SidebarData = {
       ],
     },
     {
-      title: 'Other',
+      title: t('common.other'),
       items: [
         {
-          title: 'Settings',
+          title: t('common.settings'),
           icon: Settings,
           items: [
             {
-              title: 'Profile',
+              title: t('common.profile'),
               url: '/settings',
               icon: UserCog,
             },
             {
-              title: 'Account',
+              title: t('common.account'),
               url: '/settings/account',
               icon: Wrench,
             },
             {
-              title: 'Appearance',
+              title: t('common.appearance'),
               url: '/settings/appearance',
               icon: Palette,
             },
             {
-              title: 'Notifications',
+              title: t('common.notifications'),
               url: '/settings/notifications',
               icon: Bell,
             },
             {
-              title: 'Display',
+              title: t('common.display'),
               url: '/settings/display',
               icon: Monitor,
             },
           ],
         },
         {
-          title: 'Help Center',
+          title: t('common.helpCenter'),
           url: '/help-center',
           icon: HelpCircle,
         },

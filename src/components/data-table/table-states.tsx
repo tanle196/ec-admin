@@ -1,3 +1,5 @@
+import { t } from 'i18next'
+
 interface TableLoadingProps {
   label: string
 }
@@ -5,7 +7,7 @@ interface TableLoadingProps {
 export function TableLoading({ label }: TableLoadingProps) {
   return (
     <div className='flex h-24 items-center justify-center text-muted-foreground'>
-      Loading {label}...
+      {t('common.loading', { label })}
     </div>
   )
 }
@@ -25,7 +27,7 @@ export function TableError({ label, error }: TableErrorProps) {
 
   return (
     <div className='flex h-24 items-center justify-center text-sm text-destructive'>
-      Failed to load {label}: {msg}
+      {t('common.failedToLoad', { label, msg })}
     </div>
   )
 }
