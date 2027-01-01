@@ -2,10 +2,11 @@
 
 import { useEffect } from 'react'
 import { z } from 'zod'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { t } from 'i18next'
 import { toast } from 'sonner'
+import { getErrorMessage } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -18,11 +19,13 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
 import {
   Select,
   SelectContent,
@@ -30,29 +33,33 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { MANUAL_CARRIER } from '../api/shipmentService'
 import {
+  NEXT_ORDER_STATUSES,
   ORDER_STATUSES,
   type OrderListItem,
-  type OrderStatus,
 } from '../data/schema'
+import { orderStatusLabel } from '../data/status'
 import { useUpdateOrderStatus } from '../hooks'
 
-const formSchema = z.object({
-  status: z.enum(ORDER_STATUSES),
-})
+const formSchema = z
+  .object({
+    status: z.enum(ORDER_STATUSES),
+    carrier: z.string().trim().max(50),
+    trackingNumber: z.string().trim().max(100),
+  })
+  .refine((v) => v.status !== 'shipped' || !v.carrier || v.trackingNumber, {
+    message: t('orders.enterTrackingNumber'),
+    path: ['trackingNumber'],
+  })
 
 type StatusForm = z.infer<typeof formSchema>
 
-const statusLabel: Record<OrderStatus, string> = {
-  pending: t('orders.pending'),
-  confirmed: t('orders.confirmed'),
-  processing: t('orders.processing'),
-  shipped: t('orders.shipped'),
-  delivered: t('orders.delivered'),
-  cancelled: t('orders.cancelled'),
-  partially_refunded: t('orders.partiallyRefunded'),
-  refunded: t('orders.refunded'),
-}
+const defaultValues = (order: OrderListItem): StatusForm => ({
+  status: NEXT_ORDER_STATUSES[order.status][0] ?? order.status,
+  carrier: order.status === 'processing' ? 'GHN' : '',
+  trackingNumber: '',
+})
 
 type OrdersStatusDialogProps = {
   open: boolean
@@ -69,24 +76,39 @@ export function OrdersStatusDialog({
 
   const form = useForm<StatusForm>({
     resolver: zodResolver(formSchema),
-    defaultValues: { status: currentRow.status },
+    defaultValues: defaultValues(currentRow),
   })
+  const status = useWatch({ control: form.control, name: 'status' })
+  // Handing the parcel over; a second delivery attempt keeps its carrier
+  const isHandOver = currentRow.status === 'processing' && status === 'shipped'
 
   useEffect(() => {
     if (open) {
-      form.reset({ status: currentRow.status })
+      form.reset(defaultValues(currentRow))
     }
   }, [open, currentRow, form])
 
   const onSubmit = (values: StatusForm) => {
     updateStatus(
-      { id: currentRow.id, status: values.status },
+      {
+        id: currentRow.id,
+        from: currentRow.status,
+        status: values.status,
+        shipment: isHandOver
+          ? values.carrier
+            ? { carrier: values.carrier, trackingNumber: values.trackingNumber }
+            : { carrier: MANUAL_CARRIER }
+          : undefined,
+      },
       {
         onSuccess: () => {
           toast.success(t('orders.orderStatusUpdatedSuccessfully'))
           onOpenChange(false)
         },
-        onError: () => toast.error(t('orders.failedToUpdateOrderStatus')),
+        onError: (error) =>
+          toast.error(
+            getErrorMessage(error, t('orders.failedToUpdateOrderStatus'))
+          ),
       }
     )
   }
@@ -125,9 +147,9 @@ export function OrdersStatusDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {ORDER_STATUSES.map((s) => (
+                      {NEXT_ORDER_STATUSES[currentRow.status].map((s) => (
                         <SelectItem key={s} value={s}>
-                          {statusLabel[s]}
+                          {orderStatusLabel[s]}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -136,6 +158,39 @@ export function OrdersStatusDialog({
                 </FormItem>
               )}
             />
+            {isHandOver && (
+              <>
+                <FormField
+                  control={form.control}
+                  name='carrier'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('orders.carrier')}</FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormDescription>
+                        {t('orders.carrierHint')}
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name='trackingNumber'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('orders.trackingNumber')}</FormLabel>
+                      <FormControl>
+                        <Input autoComplete='off' {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </>
+            )}
           </form>
         </Form>
         <DialogFooter>

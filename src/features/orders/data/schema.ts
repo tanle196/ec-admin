@@ -6,11 +6,47 @@ export const ORDER_STATUSES = [
   'processing',
   'shipped',
   'delivered',
+  'delivery_failed',
+  'returned_to_sender',
+  'completed',
   'cancelled',
   'partially_refunded',
   'refunded',
 ] as const
 export type OrderStatus = (typeof ORDER_STATUSES)[number]
+
+/**
+ * What staff can do next, as the API allows it. From `shipped` on, these are
+ * steps of the shipment. Refunds have their own screen, and `completed` is
+ * set by the API when the return window is over.
+ */
+export const NEXT_ORDER_STATUSES: Record<OrderStatus, OrderStatus[]> = {
+  pending: ['confirmed', 'cancelled'],
+  confirmed: ['processing', 'cancelled'],
+  processing: ['shipped', 'cancelled'],
+  shipped: ['delivered', 'delivery_failed'],
+  delivery_failed: ['shipped', 'delivered', 'returned_to_sender'],
+  delivered: [],
+  returned_to_sender: [],
+  completed: [],
+  cancelled: [],
+  partially_refunded: [],
+  refunded: [],
+}
+
+export type ShipmentStatus =
+  | 'in_transit'
+  | 'delivered'
+  | 'delivery_failed'
+  | 'returning'
+  | 'returned'
+
+export type Shipment = {
+  id: string
+  status: ShipmentStatus
+  carrier: string
+  trackingNumber?: string | null
+}
 
 export const orderItemSchema = z.object({
   id: z.string(),

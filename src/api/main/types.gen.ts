@@ -690,7 +690,7 @@ export type OrderResponseDto = {
         [key: string]: unknown;
     };
     orderNumber: string;
-    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'partially_refunded' | 'refunded';
+    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'delivery_failed' | 'returned_to_sender' | 'completed' | 'cancelled' | 'partially_refunded' | 'refunded';
     subtotal: number;
     shippingFee: number;
     discount: number;
@@ -720,7 +720,7 @@ export type OrderListItemDto = {
     id: string;
     user_id: string;
     orderNumber: string;
-    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'partially_refunded' | 'refunded';
+    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'delivery_failed' | 'returned_to_sender' | 'completed' | 'cancelled' | 'partially_refunded' | 'refunded';
     total: number;
     createdAt: Date;
 };
@@ -747,8 +747,8 @@ export type UpdateOrderDto = {
 export type OrderStatusHistoryResponseDto = {
     id: string;
     order_id: string;
-    fromStatus?: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'partially_refunded' | 'refunded';
-    toStatus: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'partially_refunded' | 'refunded';
+    fromStatus?: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'delivery_failed' | 'returned_to_sender' | 'completed' | 'cancelled' | 'partially_refunded' | 'refunded';
+    toStatus: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'delivery_failed' | 'returned_to_sender' | 'completed' | 'cancelled' | 'partially_refunded' | 'refunded';
     changedByType: 'customer' | 'admin' | 'system';
     changedById?: {
         [key: string]: unknown;
@@ -763,7 +763,7 @@ export type AdminOrderListItemDto = {
     id: string;
     user_id: string;
     orderNumber: string;
-    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'partially_refunded' | 'refunded';
+    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'delivery_failed' | 'returned_to_sender' | 'completed' | 'cancelled' | 'partially_refunded' | 'refunded';
     total: number;
     createdAt: Date;
 };
@@ -775,14 +775,31 @@ export type AdminOrderPaginatedResponseDto = {
     data: Array<AdminOrderListItemDto>;
 };
 
+export type ShippingAddressDto = {
+    fullName: string;
+    phone: string;
+    addressLine1: string;
+    addressLine2?: string | null;
+    city: string;
+    province: string;
+    country: string;
+    postalCode?: string | null;
+    districtCode?: string | null;
+    wardCode?: string | null;
+};
+
 export type AdminOrderResponseDto = {
     id: string;
     user_id: string;
     address_id?: {
         [key: string]: unknown;
     };
+    /**
+     * Delivery address as it was when the order was placed
+     */
+    shippingAddress?: ShippingAddressDto | null;
     orderNumber: string;
-    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'partially_refunded' | 'refunded';
+    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'delivery_failed' | 'returned_to_sender' | 'completed' | 'cancelled' | 'partially_refunded' | 'refunded';
     subtotal: number;
     shippingFee: number;
     discount: number;
@@ -797,7 +814,7 @@ export type AdminOrderResponseDto = {
 };
 
 export type UpdateOrderStatusDto = {
-    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'partially_refunded' | 'refunded';
+    status: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'delivery_failed' | 'returned_to_sender' | 'completed' | 'cancelled' | 'partially_refunded' | 'refunded';
     /**
      * Reason recorded in the order status history
      */
@@ -2135,7 +2152,7 @@ export type AdminOrdersControllerFindAllData = {
     query?: {
         page?: number;
         limit?: number;
-        status?: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'partially_refunded' | 'refunded';
+        status?: 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'delivery_failed' | 'returned_to_sender' | 'completed' | 'cancelled' | 'partially_refunded' | 'refunded';
         /**
          * Filter by user ID (admin only)
          */

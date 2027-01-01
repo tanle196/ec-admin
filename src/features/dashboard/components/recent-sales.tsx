@@ -2,24 +2,11 @@ import { format } from 'date-fns'
 import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
+import { type OrderListItem } from '@/features/orders/data/schema'
 import {
-  type OrderListItem,
-  type OrderStatus,
-} from '@/features/orders/data/schema'
-
-const statusVariant: Record<
-  OrderStatus,
-  'default' | 'secondary' | 'outline' | 'destructive'
-> = {
-  pending: 'secondary',
-  confirmed: 'default',
-  processing: 'default',
-  shipped: 'default',
-  delivered: 'default',
-  cancelled: 'destructive',
-  partially_refunded: 'outline',
-  refunded: 'outline',
-}
+  orderStatusLabel,
+  orderStatusVariant,
+} from '@/features/orders/data/status'
 
 const formatVND = (amount: number) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(
@@ -69,8 +56,11 @@ export function RecentSales({ orders, isLoading }: RecentOrdersProps) {
               {format(new Date(order.createdAt), 'dd/MM/yyyy HH:mm')}
             </p>
           </div>
-          <Badge variant={statusVariant[order.status]} className='shrink-0'>
-            {order.status}
+          <Badge
+            variant={orderStatusVariant[order.status]}
+            className='shrink-0'
+          >
+            {orderStatusLabel[order.status]}
           </Badge>
           <span className='shrink-0 text-sm font-medium'>
             {formatVND(order.total)}
