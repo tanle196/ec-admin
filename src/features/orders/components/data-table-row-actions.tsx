@@ -10,7 +10,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { type OrderListItem } from '../data/schema'
+import { NEXT_ORDER_STATUSES, type OrderListItem } from '../data/schema'
 import { useOrdersContext } from './orders-provider'
 
 type DataTableRowActionsProps = {
@@ -46,6 +46,7 @@ export function DataTableRowActions({ row }: DataTableRowActionsProps) {
           </DropdownMenuShortcut>
         </DropdownMenuItem>
         <DropdownMenuItem
+          disabled={NEXT_ORDER_STATUSES[order.status].length === 0}
           onClick={() => {
             setCurrentRow(order)
             setOpen('update-status')

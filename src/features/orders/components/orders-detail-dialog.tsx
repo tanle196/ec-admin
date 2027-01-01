@@ -15,22 +15,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { type OrderListItem, type OrderStatus } from '../data/schema'
-import { useOrder } from '../hooks'
-
-const statusVariant: Record<
-  OrderStatus,
-  'default' | 'secondary' | 'outline' | 'destructive'
-> = {
-  pending: 'secondary',
-  confirmed: 'default',
-  processing: 'default',
-  shipped: 'default',
-  delivered: 'default',
-  cancelled: 'destructive',
-  partially_refunded: 'outline',
-  refunded: 'outline',
-}
+import { MANUAL_CARRIER } from '../api/shipmentService'
+import { type OrderListItem } from '../data/schema'
+import { orderStatusLabel, orderStatusVariant } from '../data/status'
+import { useOrder, useOrderShipments } from '../hooks'
 
 const formatVND = (amount: number) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(
@@ -49,6 +37,8 @@ export function OrdersDetailDialog({
   currentRow,
 }: OrdersDetailDialogProps) {
   const { data: order, isLoading } = useOrder(open ? currentRow.id : null)
+  const { data: shipments } = useOrderShipments(open ? currentRow.id : null)
+  const address = order?.shippingAddress
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -71,10 +61,10 @@ export function OrdersDetailDialog({
               <div>
                 <p className='text-muted-foreground'>{t('orders.status')}</p>
                 <Badge
-                  variant={statusVariant[order.status]}
-                  className='mt-1 capitalize'
+                  variant={orderStatusVariant[order.status]}
+                  className='mt-1'
                 >
-                  {order.status}
+                  {orderStatusLabel[order.status]}
                 </Badge>
               </div>
               <div>
@@ -87,6 +77,45 @@ export function OrdersDetailDialog({
                 <p className='text-muted-foreground'>{t('orders.userId')}</p>
                 <p className='mt-1 font-mono text-xs'>{order.user_id}</p>
               </div>
+              {address && (
+                <div className='col-span-2'>
+                  <p className='text-muted-foreground'>
+                    {t('orders.deliverTo')}
+                  </p>
+                  <p className='mt-1 font-medium'>
+                    {address.fullName} · {address.phone}
+                  </p>
+                  <p>
+                    {[
+                      address.addressLine1,
+                      address.addressLine2,
+                      address.city,
+                      address.province,
+                      address.country,
+                    ]
+                      .filter(Boolean)
+                      .join(', ')}
+                  </p>
+                </div>
+              )}
+              {shipments?.map((shipment) => (
+                <div key={shipment.id} className='col-span-2'>
+                  <p className='text-muted-foreground'>
+                    {t('orders.shipment')}
+                  </p>
+                  <p className='mt-1'>
+                    {shipment.carrier === MANUAL_CARRIER
+                      ? t('orders.ownDelivery')
+                      : shipment.carrier}
+                    {shipment.trackingNumber && (
+                      <span className='font-mono text-xs'>
+                        {' '}
+                        · {shipment.trackingNumber}
+                      </span>
+                    )}
+                  </p>
+                </div>
+              ))}
               {order.notes && (
                 <div>
                   <p className='text-muted-foreground'>{t('orders.notes')}</p>

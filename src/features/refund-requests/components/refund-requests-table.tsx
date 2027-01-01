@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  type PaginationState,
   type VisibilityState,
   flexRender,
   getCoreRowModel,
@@ -15,20 +16,34 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { TableError, TableLoading } from '@/components/data-table'
+import {
+  DataTablePagination,
+  TableError,
+  TableLoading,
+} from '@/components/data-table'
 import { useRefundRequests } from '../hooks'
 import { refundRequestsColumns as columns } from './refund-requests-columns'
 
 export function RefundRequestsTable() {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
-  const { data, isLoading, isError, error } = useRefundRequests()
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 20,
+  })
+  const { data, isLoading, isError, error } = useRefundRequests({
+    page: pagination.pageIndex + 1,
+    limit: pagination.pageSize,
+  })
 
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: data?.data ?? [],
     columns,
-    state: { columnVisibility },
+    rowCount: data?.total ?? 0,
+    manualPagination: true,
+    state: { columnVisibility, pagination },
     onColumnVisibilityChange: setColumnVisibility,
+    onPaginationChange: setPagination,
     getCoreRowModel: getCoreRowModel(),
   })
 
@@ -111,6 +126,7 @@ export function RefundRequestsTable() {
           </TableBody>
         </Table>
       </div>
+      <DataTablePagination table={table} />
     </div>
   )
 }

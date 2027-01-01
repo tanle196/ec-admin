@@ -4,32 +4,8 @@ import { t } from 'i18next'
 import { Badge } from '@/components/ui/badge'
 import { DataTableColumnHeader } from '@/components/data-table'
 import { type OrderListItem, type OrderStatus } from '../data/schema'
+import { orderStatusLabel, orderStatusVariant } from '../data/status'
 import { DataTableRowActions } from './data-table-row-actions'
-
-const statusVariant: Record<
-  OrderStatus,
-  'default' | 'secondary' | 'outline' | 'destructive'
-> = {
-  pending: 'secondary',
-  confirmed: 'default',
-  processing: 'default',
-  shipped: 'default',
-  delivered: 'default',
-  cancelled: 'destructive',
-  partially_refunded: 'outline',
-  refunded: 'outline',
-}
-
-const statusLabel: Record<OrderStatus, string> = {
-  pending: t('orders.pending'),
-  confirmed: t('orders.confirmed'),
-  processing: t('orders.processing'),
-  shipped: t('orders.shipped'),
-  delivered: t('orders.delivered'),
-  cancelled: t('orders.cancelled'),
-  partially_refunded: t('orders.partiallyRefunded'),
-  refunded: t('orders.refunded'),
-}
 
 export const ordersColumns: ColumnDef<OrderListItem>[] = [
   {
@@ -52,7 +28,9 @@ export const ordersColumns: ColumnDef<OrderListItem>[] = [
     cell: ({ row }) => {
       const status = row.getValue('status') as OrderStatus
       return (
-        <Badge variant={statusVariant[status]}>{statusLabel[status]}</Badge>
+        <Badge variant={orderStatusVariant[status]}>
+          {orderStatusLabel[status]}
+        </Badge>
       )
     },
     meta: { className: 'w-32' },

@@ -1,18 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { orderService } from '../api/orderService'
+import { type OrderStatus } from '../data/schema'
 import { orderKeys } from '../queryKeys'
 
 type OrderListQuery = {
   page?: number
   limit?: number
-  status?:
-    | 'pending'
-    | 'confirmed'
-    | 'processing'
-    | 'shipped'
-    | 'delivered'
-    | 'cancelled'
-    | 'refunded'
+  status?: OrderStatus
   user_id?: string
 }
 

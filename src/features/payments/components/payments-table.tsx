@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import {
+  type PaginationState,
   type VisibilityState,
   flexRender,
   getCoreRowModel,
@@ -15,20 +16,34 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { TableError, TableLoading } from '@/components/data-table'
+import {
+  DataTablePagination,
+  TableError,
+  TableLoading,
+} from '@/components/data-table'
 import { usePayments } from '../hooks'
 import { paymentsColumns as columns } from './payments-columns'
 
 export function PaymentsTable() {
   const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({})
-  const { data, isLoading, isError, error } = usePayments()
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 20,
+  })
+  const { data, isLoading, isError, error } = usePayments({
+    page: pagination.pageIndex + 1,
+    limit: pagination.pageSize,
+  })
 
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: data?.data ?? [],
     columns,
-    state: { columnVisibility },
+    rowCount: data?.total ?? 0,
+    manualPagination: true,
+    state: { columnVisibility, pagination },
     onColumnVisibilityChange: setColumnVisibility,
+    onPaginationChange: setPagination,
     getCoreRowModel: getCoreRowModel(),
   })
 
@@ -106,6 +121,7 @@ export function PaymentsTable() {
           </TableBody>
         </Table>
       </div>
+      <DataTablePagination table={table} />
     </div>
   )
 }
